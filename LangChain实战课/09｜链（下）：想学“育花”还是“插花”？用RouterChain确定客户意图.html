@@ -8,12 +8,12 @@
     <meta name="generator" content="VitePress v1.6.4">
     <link rel="preload stylesheet" href="/note-website/assets/style.3QWCyQlq.css" as="style">
     <link rel="preload stylesheet" href="/note-website/vp-icons.css" as="style">
-    <script type="module" src="/note-website/assets/chunks/metadata.e69cbbf2.js"></script>
-    <script type="module" src="/note-website/assets/app.CfDQR2gF.js"></script>
+    <script type="module" src="/note-website/assets/chunks/metadata.f60abf32.js"></script>
+    <script type="module" src="/note-website/assets/app.CGnbM1cv.js"></script>
     <link rel="preload" href="/note-website/assets/inter-roman-latin.Di8DUHzh.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="modulepreload" href="/note-website/assets/chunks/theme.VHIKnezV.js">
+    <link rel="modulepreload" href="/note-website/assets/chunks/theme.BLl4SOPi.js">
     <link rel="modulepreload" href="/note-website/assets/chunks/framework.BH2BK_3i.js">
-    <link rel="modulepreload" href="/note-website/assets/LangChain实战课_09｜链（下）：想学“育花”还是“插花”？用RouterChain确定客户意图.md.BwEB5M70.lean.js">
+    <link rel="modulepreload" href="/note-website/assets/LangChain实战课_09｜链（下）：想学“育花”还是“插花”？用RouterChain确定客户意图.md.DUio9oyp.lean.js">
     <link rel="icon" type="image/svg+xml" href="/note-website/favicon.svg">
     <link rel="icon" type="image/x-icon" href="/note-website/favicon.ico">
     <link rel="apple-touch-icon" href="/note-website/apple-touch-icon.png">
@@ -235,7 +235,7 @@
 <span class="line"><span></span></span>
 <span class="line"><span>1. 代码，RouterChain 和 MultiRouteChain 的实现细节</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span>2. 代码，MultiPromptChain 的实现细节</span></span></code></pre></div></div></div></main><footer class="VPDocFooter" data-v-e6f2a212 data-v-1bcd8184><!--[--><!--]--><div class="edit-info" data-v-1bcd8184><!----><div class="last-updated" data-v-1bcd8184><p class="VPLastUpdated" data-v-1bcd8184 data-v-1bb0c8a8>最后更新于: <time datetime="2026-11-24T14:33:14.000Z" data-v-1bb0c8a8></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-1bcd8184><span class="visually-hidden" id="doc-footer-aria-label" data-v-1bcd8184>Pager</span><div class="pager" data-v-1bcd8184><a class="VPLink link pager-link prev" href="/note-website/LangChain%E5%AE%9E%E6%88%98%E8%AF%BE/08%EF%BD%9C%E9%93%BE%EF%BC%88%E4%B8%8A%EF%BC%89%EF%BC%9A%E5%86%99%E4%B8%80%E7%AF%87%E5%AE%8C%E7%BE%8E%E9%B2%9C%E8%8A%B1%E6%8E%A8%E6%96%87%EF%BC%9F%E7%94%A8SequencialChain%E9%93%BE%E6%8E%A5%E4%B8%8D%E5%90%8C%E7%9A%84%E7%BB%84%E4%BB%B6" data-v-1bcd8184><!--[--><span class="desc" data-v-1bcd8184>上一页</span><span class="title" data-v-1bcd8184>链（上）：写一篇完美鲜花推文？用SequencialChain链接不同的组件</span><!--]--></a></div><div class="pager" data-v-1bcd8184><a class="VPLink link pager-link next" href="/note-website/LangChain%E5%AE%9E%E6%88%98%E8%AF%BE/10%EF%BD%9C%E8%AE%B0%E5%BF%86%EF%BC%9A%E9%80%9A%E8%BF%87Memory%E8%AE%B0%E4%BD%8F%E5%AE%A2%E6%88%B7%E4%B8%8A%E6%AC%A1%E4%B9%B0%E8%8A%B1%E6%97%B6%E7%9A%84%E5%AF%B9%E8%AF%9D%E7%BB%86%E8%8A%82" data-v-1bcd8184><!--[--><span class="desc" data-v-1bcd8184>下一页</span><span class="title" data-v-1bcd8184>记忆：通过Memory记住客户上次买花时的对话细节</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
+<span class="line"><span>2. 代码，MultiPromptChain 的实现细节</span></span></code></pre></div></div></div></main><footer class="VPDocFooter" data-v-e6f2a212 data-v-1bcd8184><!--[--><!--]--><div class="edit-info" data-v-1bcd8184><!----><div class="last-updated" data-v-1bcd8184><p class="VPLastUpdated" data-v-1bcd8184 data-v-1bb0c8a8>最后更新于: <time datetime="2026-11-25T00:07:08.000Z" data-v-1bb0c8a8></time></p></div></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-1bcd8184><span class="visually-hidden" id="doc-footer-aria-label" data-v-1bcd8184>Pager</span><div class="pager" data-v-1bcd8184><a class="VPLink link pager-link prev" href="/note-website/LangChain%E5%AE%9E%E6%88%98%E8%AF%BE/08%EF%BD%9C%E9%93%BE%EF%BC%88%E4%B8%8A%EF%BC%89%EF%BC%9A%E5%86%99%E4%B8%80%E7%AF%87%E5%AE%8C%E7%BE%8E%E9%B2%9C%E8%8A%B1%E6%8E%A8%E6%96%87%EF%BC%9F%E7%94%A8SequencialChain%E9%93%BE%E6%8E%A5%E4%B8%8D%E5%90%8C%E7%9A%84%E7%BB%84%E4%BB%B6" data-v-1bcd8184><!--[--><span class="desc" data-v-1bcd8184>上一页</span><span class="title" data-v-1bcd8184>链（上）：写一篇完美鲜花推文？用SequencialChain链接不同的组件</span><!--]--></a></div><div class="pager" data-v-1bcd8184><a class="VPLink link pager-link next" href="/note-website/LangChain%E5%AE%9E%E6%88%98%E8%AF%BE/10%EF%BD%9C%E8%AE%B0%E5%BF%86%EF%BC%9A%E9%80%9A%E8%BF%87Memory%E8%AE%B0%E4%BD%8F%E5%AE%A2%E6%88%B7%E4%B8%8A%E6%AC%A1%E4%B9%B0%E8%8A%B1%E6%97%B6%E7%9A%84%E5%AF%B9%E8%AF%9D%E7%BB%86%E8%8A%82" data-v-1bcd8184><!--[--><span class="desc" data-v-1bcd8184>下一页</span><span class="title" data-v-1bcd8184>记忆：通过Memory记住客户上次买花时的对话细节</span><!--]--></a></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><!----><!--[--><!--]--></div></div>
     
     
   </body>
