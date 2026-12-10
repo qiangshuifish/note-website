@@ -37,7 +37,7 @@ call idata();
 
 为了便于后面量化说明，我在表t1里，插入了1000行数据，每一行的a=1001-id的值。也就是说，表t1中字段a是逆序的。同时，我在表t2中插入了100万行数据。
 
-# Multi-Range Read优化
+## Multi-Range Read优化
 
 在介绍join语句的优化方案之前，我需要先和你介绍一个知识点，即：Multi-Range Read优化(MRR)。这个优化的主要目的是尽量使用顺序读盘。
 
@@ -91,7 +91,7 @@ select * from t1 where a&gt;=1 and a&lt;=100;
 
 **MRR能够提升性能的核心** 在于，这条查询语句在索引a上做的是一个范围查询（也就是说，这是一个多值查询），可以得到足够多的主键id。这样通过排序以后，再去主键索引查数据，才能体现出“顺序性”的优势。
 
-# Batched Key Access
+## Batched Key Access
 
 理解了MRR性能提升的原理，我们就能理解MySQL在5.6版本后开始引入的Batched Key Access(BKA)算法了。这个BKA算法，其实就是对NLJ算法的优化。
 
@@ -128,7 +128,7 @@ set optimizer_switch='mrr=on,mrr_cost_based=off,batched_key_access=on';
 
 其中，前两个参数的作用是要启用MRR。这么做的原因是，BKA算法的优化要依赖于MRR。
 
-# BNL算法的性能问题
+## BNL算法的性能问题
 
 说完了NLJ算法的优化，我们再来看BNL算法的优化。
 
@@ -163,7 +163,7 @@ set optimizer_switch='mrr=on,mrr_cost_based=off,batched_key_access=on';
 
 接下来，我们就具体看看，这个优化怎么做？
 
-# BNL转BKA
+## BNL转BKA
 
 一些情况下，我们可以直接在被驱动表上建索引，这时就可以直接转成BKA算法了。
 
@@ -231,7 +231,7 @@ select * from t1 join temp_t on (t1.b=temp_t.b);
 
 总体来看，不论是在原表上加索引，还是用有索引的临时表，我们的思路都是让join语句能够用上被驱动表上的索引，来触发BKA算法，提升查询性能。
 
-# 扩展-hash join
+## 扩展-hash join
 
 看到这里你可能发现了，其实上面计算10亿次那个操作，看上去有点儿傻。如果join\_buffer里面维护的不是一个无序数组，而是一个哈希表的话，那么就不是10亿次判断，而是100万次hash查找。这样的话，整条语句的执行速度就快多了吧？
 
@@ -250,7 +250,7 @@ select * from t1 join temp_t on (t1.b=temp_t.b);
 
 理论上，这个过程会比临时表方案的执行速度还要快一些。如果你感兴趣的话，可以自己验证一下。
 
-# 小结
+## 小结
 
 今天，我和你分享了Index Nested-Loop Join（NLJ）和Block Nested-Loop Join（BNL）的优化方法。
 
@@ -297,7 +297,7 @@ select * from t1 join t2 on(t1.a=t2.a) join t3 on (t2.b=t3.b) where t1.c&gt;=X a
 
 你可以把你的方案和分析写在留言区，我会在下一篇文章的末尾和你讨论这个问题。感谢你的收听，也欢迎你把这篇文章分享给更多的朋友一起阅读。
 
-# 上期问题时间
+## 上期问题时间
 
 我在上篇文章最后留给你的问题，已经在本篇文章中解答了。
 

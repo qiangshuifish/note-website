@@ -12,7 +12,7 @@ Vibe Coding，中文常译为“氛围编程”或“沉浸式编程”，它是
 
 那么现在，我希望大家可以跟着我的思路，让我们一起来一场 Vibe Coding 之旅。
 
-## 实战项目：CEFR-Analyzer
+### 实战项目：CEFR-Analyzer
 
 因为最近正好有一个客户来找我们，希望帮他开发一个英文分级写作的智能体。熟悉英语等级体系的朋友应该知道，分级阅读或写作，实际上有一个很关键的点，就是如何让 AI 非常合理地判断英文文章的难度。
 
@@ -38,7 +38,7 @@ CEFR 共分为 6 个等级，从 A1 到 C2，每一级都有详细的语言使�
 
 在这种情况下，我们需要一个 NPM 库，它能够计算一篇英文文章的词汇量，以及词汇在CEFR 框架下的难度分布。我在开源社区中没有找到合适的库，所以需要自己写一个。
 
-### 技术选型和方案设计
+#### 技术选型和方案设计
 
 首先，我们需要一个字典，这个字典包含常用英文单词对应的 CEFR 级别。幸运的是，我们在 GitHub 仓库中可以搜索到类似的数据，虽然不完整，但略作修改就可以使用。
 
@@ -81,7 +81,7 @@ export default [
 
 不过先别急，我们在让 AI 动手写代码之前，先做一些准备工作。
 
-### 创建目录、初始文件和准备智能体
+#### 创建目录、初始文件和准备智能体
 
 ```
 首先我们打开 Trae，新建一个项目，打开目录  cefr-analyzer ，将之前处理好的 dict.ts
@@ -141,7 +141,7 @@ export default [
 ├── memory_bank/
 ```
 ---
-## 📐 开发原则
+### 📐 开发原则
 - **直接在当前项目目录下初始化**，禁止再创建子目录；
 - 所有函数模块必须使用 **明确的类型注解**
 - 所有工具函数应配套测试用例（Jest）
@@ -150,19 +150,19 @@ export default [
 - 严格遵循 ESLint + Prettier 风格（配置在根目录）
 - 初始化与依赖安装必须使用 **pnpm**
 ---
-## 🧪 单元测试规则
+### 🧪 单元测试规则
 - 所有核心逻辑必须编写测试覆盖（建议 90% 覆盖率以上）
 - 测试文件放在 `tests/` 目录下或与源码同名同路径
 - 测试框架：Jest（默认支持 TypeScript）
 ---
-## ✅ 初始化命令
+### ✅ 初始化命令
 ```bash
 pnpm init
 pnpm add -D typescript ts-node @types/node
 pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier
 pnpm add -D jest ts-jest @types/jest
 ```
-### 创建配置文件
+#### 创建配置文件
 ```bash
 # TypeScript 配置
 npx tsc --init
@@ -170,8 +170,8 @@ npx tsc --init
 npx ts-jest config:init
 ```
 ---
-## 📄 自动生成的配置文件
-### tsconfig.json（CJS 输出 + 严格模式）
+### 📄 自动生成的配置文件
+#### tsconfig.json（CJS 输出 + 严格模式）
 ```json
 {
  "compilerOptions": {
@@ -189,7 +189,7 @@ npx ts-jest config:init
  "exclude": ["node_modules", "dist", "tests"]
 }
 ```
-### .eslintrc.js
+#### .eslintrc.js
 ```js
 module.exports = {
  root: true,
@@ -201,7 +201,7 @@ module.exports = {
  }
 };
 ```
-### jest.config.ts
+#### jest.config.ts
 ```ts
 export default {
  preset: 'ts-jest',
@@ -210,14 +210,14 @@ export default {
 };
 ```
 ---
-## 🚫 严格禁止
+### 🚫 严格禁止
 - 禁止在任何地方使用 `npm` 或 `yarn`
 - 禁止生成无类型注解的函数/类
 - 禁止使用默认导出（保持命名导出）
 - 禁止将测试代码混入生产模块（必须隔离）
 - 禁止生成无注释、无文档说明的函数/类
 ---
-## 🧠 输出要求
+### 🧠 输出要求
 - 所有模块文件需为 `.ts` 格式
 - 所有导出需为具名导出
 - 所有函数、类、类型定义必须包含注释说明
@@ -254,8 +254,8 @@ project_rules 里面记录了创建项目的重要信息。
 - .trae/project_rules
 
 ```
-# CEFR Analyzer 项目规则
-## 技术选型
+## CEFR Analyzer 项目规则
+### 技术选型
 - **Node.js**: v18+
 - **编程语言**: TypeScript
 - **输出格式**: CommonJS (cjs)
@@ -264,13 +264,13 @@ project_rules 里面记录了创建项目的重要信息。
 - **代码规范工具**: ESLint + Prettier
 - **类型检查**: 严格模式 (启用 `strict`)
 - **NLP处理库**: wink-nlp + wink-eng-lite-web-model
-## 命名规范
+### 命名规范
 - **文件命名**: 小写，单词间用连字符分隔 (kebab-case)
 - **变量/函数命名**: 驼峰式 (camelCase)
 - **类命名**: 帕斯卡式 (PascalCase)
 - **常量命名**: 全大写，单词间用下划线分隔 (SNAKE_CASE)
 - **接口/类型命名**: 帕斯卡式，接口以 `I` 开头，类型以 `T` 开头
-## 模块结构
+### 模块结构
 ```
 📁 src/                 # 核心源码
 ├── index.ts           # 模块入口
@@ -289,7 +289,7 @@ project_rules 里面记录了创建项目的重要信息。
 ├── project_rules.md   # 项目规则
 └── memory_bank/       # 项目记忆库
 ```
-## 代码风格
+### 代码风格
 - 使用2个空格缩进
 - 行尾使用分号
 - 字符串使用单引号
@@ -297,20 +297,20 @@ project_rules 里面记录了创建项目的重要信息。
 - 最大行长度为100字符
 - 使用ES6+特性
 - 禁止使用`any`类型，除非绝对必要
-## 文档规范
+### 文档规范
 - 所有函数、类、接口必须有JSDoc注释
 - 复杂逻辑必须有行内注释说明
 - README.md必须包含项目说明、安装方法、使用示例
-## 测试规范
+### 测试规范
 - 所有核心逻辑必须有单元测试
 - 测试覆盖率要求90%以上
 - 测试文件与源文件结构对应
 - 使用Jest的describe/it/expect语法
-## 提交规范
+### 提交规范
 - 提交信息使用英文
 - 遵循Conventional Commits规范
 - 提交前运行lint和测试
-## 远程仓库信息
+### 远程仓库信息
 - **仓库地址**: git@github.com:liubei-ai/cefr-analyzer.git
 - **远程名称**: origin
 - **主分支**: main
@@ -323,7 +323,7 @@ project_rules 里面记录了创建项目的重要信息。
 最终完成的结果如下：
 
 ```
-## 项目结构
+### 项目结构
 ```
 
 - 已创建以下核心文件和目录：
@@ -349,14 +349,14 @@ project_rules 里面记录了创建项目的重要信息。
 📁 .trae/              # 项目配置和记忆
 ├── project_rules.md   # 项目规则
 └── memory_bank/       # 项目记忆库
-## 已实现的功能框架
+### 已实现的功能框架
 1. 词汇表管理器 ：封装了对 CEFR 词汇表的访问和查询
 2. 文本分析器 ：基于 wink-nlp 实现的文本分析功能
 3. 工具函数 ：提供结果格式化、复杂度计算和可视化功能
 4. 类型定义 ：完整的 TypeScript 类型系统支持
 5. 单元测试 ：为核心功能编写了测试用例
-## 配置文件
-## 已创建以下配置文件：
+### 配置文件
+### 已创建以下配置文件：
 - package.json ：项目依赖和脚本配置
 - tsconfig.json ：TypeScript 配置（CommonJS 输出格式）
 - jest.config.ts ：Jest 测试框架配置

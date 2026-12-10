@@ -5,7 +5,7 @@
 
 DOM API是最早被设计出来的一批API，也是用途最广的API，所以早年的技术社区，常常用DOM来泛指浏览器中所有的API。不过今天这里我们要介绍的DOM，指的就是狭义的文档对象模型。
 
-## DOM API介绍
+### DOM API介绍
 
 首先我们先来讲一讲什么叫做文档对象模型。
 
@@ -24,7 +24,7 @@ DOM API大致会包含4个部分。
 
 DOM API 数量很多，我希望给你提供一个理解DOM API设计的思路，避免单靠机械的方式去死记硬背。
 
-### 节点
+#### 节点
 
 DOM的树形结构所有的节点有统一的接口Node，我们按照继承关系，给你介绍一下节点的类型。
 
@@ -47,7 +47,7 @@ ProcessingInstruction: &lt;?a 1?&gt;
 
 DocumentFragment也非常有用，它常常被用来高性能地批量添加节点。因为Comment、DocumentType和ProcessingInstruction很少需要运行时去修改和操作，所以有所了解即可。
 
-### Node
+#### Node
 
 Node是DOM树继承关系的根节点，它定义了DOM节点在DOM树上的操作，首先，Node提供了一组属性，来表示它在DOM树中的关系，它们是：
 
@@ -97,7 +97,7 @@ DOM标准规定了节点必须从文档的create方法创建出来，不能够�
 
 上面的这些方法都是用于创建对应的节点类型。你可以自己尝试一下。
 
-## Element 与 Attribute
+### Element 与 Attribute
 
 Node提供了树形结构上节点相关的操作。而大部分时候，我们比较关注的是元素。Element表示元素，它是Node的子类。
 
@@ -119,7 +119,7 @@ Node提供了树形结构上节点相关的操作。而大部分时候，我们�
 
 此外，如果你喜欢property一样的访问attribute，还可以使用 attributes 对象，比如 document.body.attributes.class = “a” 等效于 document.body.setAttribute(“class”, “a”)。
 
-### 查找元素
+#### 查找元素
 
 document节点提供了查找元素的能力。比如有下面的几种。
 
@@ -152,7 +152,7 @@ console.log(collection.length);
 
 这说明浏览器内部是有高速的索引机制，来动态更新这样的集合的。所以，尽管querySelector系列的API非常强大，我们还是应该尽量使用getElement系列的API。
 
-## 遍历
+### 遍历
 
 前面已经提到过，通过Node的相关属性，我们可以用JavaScript遍历整个树。实际上，DOM API中还提供了NodeIterator 和 TreeWalker 来遍历树。
 
@@ -194,7 +194,7 @@ while(node = walker.nextNode())
 
 总的来说，我个人不太喜欢TreeWalker和NodeIterator这两个API，建议需要遍历DOM的时候，直接使用递归和Node的属性。
 
-## Range
+### Range
 
 Range API 是一个比较专业的领域，如果不做富文本编辑类的业务，不需要太深入。这里我们就仅介绍概念和给出基本用法的示例，你只要掌握即可。
 
@@ -244,7 +244,7 @@ range.insertNode(document.createTextNode("aaaa"))
 
 这个例子展示了如何使用range来取出元素和在特定位置添加新元素。
 
-## 总结
+### 总结
 
 在今天的文章中，我们一起了解了DOM API的内容。DOM API大致会包含4个部分。
 
@@ -261,7 +261,7 @@ DOM API中还提供了NodeIterator 和 TreeWalker 来遍历树。比起直接用
 
 * * *
 
-### 补充阅读：命名空间
+#### 补充阅读：命名空间
 
 我们本课介绍的所有API，特意忽略了命名空间。
 
@@ -290,6 +290,6 @@ DOM API中还提供了NodeIterator 和 TreeWalker 来遍历树。比起直接用
 
 - document.implementation.createHTMLDocument
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/85031/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)

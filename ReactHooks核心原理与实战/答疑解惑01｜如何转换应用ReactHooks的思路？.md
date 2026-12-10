@@ -5,9 +5,9 @@
 
 我会先对评论区的提出的几个具有代表性的问题进行讲解，然后再对课程中的几个思考题，做一个回答参考，并给出代码示例。
 
-# 留言区的问题
+## 留言区的问题
 
-## [02讲](http://https://time.geekbang.org/column/article/378311)
+### [02讲](http://https://time.geekbang.org/column/article/378311)
 
 问题：文中的例子里说，窗口大小发生变化，组件就会更新。对于这一点我不太理解，Class封装的还可以理解为，state发生改变了，导致重新render了，但Hooks感觉这么理解并不通顺，Hook哪里写得就类似一个纯函数调用，是怎么驱动组件重新更新的呢？
 
@@ -17,7 +17,7 @@
 
 如果对比 Class 组件，state 发生变化，导致重新 render。这个在 Hooks 中是完全一样的，也是 state 发生变化，导致重新 render，只是我们可以在 Hooks 这样额外的函数里去 set state，而 Class 组件只能在当前Class 中 set state。
 
-## [03讲](http://https://time.geekbang.org/column/article/379299)
+### [03讲](http://https://time.geekbang.org/column/article/379299)
 
 问题1：函数体也是每次render都会执行，那么，需要每次都会render执行的语句是放在 无依赖的useEffect中呢，还是直接放在函数体中比较好呢？
 
@@ -55,7 +55,7 @@ deps ? [dispatch, ...deps] : [dispatch]
 
 讲解：需要注意的是，ESLint 的作用是帮助你发现可能存在的错误，而Hooks 本身并不需要依赖数组是常量，只要你确定写法没有问题，那么这种可以忽略 eslint 的配置，比如加上 //eslint-disable-line 这样的注释。类似的，如果要用 Hooks 实现一个 componentDidMount 这样的功能，我们看到是需要传递一个空的数组作为 useEffect 的依赖项，那么这时候即使副作用内部使用了某些变量，那么只要你确定它只有第一次需要用到，后面无需再关心，那么也可以在这一行禁用 ESLint 的检查。所以 ESLint 主要是一个辅助的作用，代码的正确性是可以完全由自己来判断的。
 
-## [04讲](http://https://time.geekbang.org/column/article/380210)
+### [04讲](http://https://time.geekbang.org/column/article/380210)
 
 问题1：老师，有两种写法，请问在性能方面是否后者优于前者？写法如下：
 
@@ -81,11 +81,11 @@ const handleIncrement = useCallback(() =&gt; setCount(q =&gt; q + 1), []);
 
 讲解：对于简单的 DOM 结构，或者函数不被作为属性传递到依赖或者组件的属性，那么用不用 useCallback 都可以。和函数是否轻量无关，主要和组件的复杂度有关。但是始终使用 useCallback 是个比较好的习惯。
 
-# 课后思考题
+## 课后思考题
 
 接下来主要是针对第6、7讲的思考题进行回答。前几节课的思考题，我看到评论区已经有非常优秀的回答，而且有的同学也贴出了自己的代码示例，这都是非常不错的学习方法。而且我也把这些优秀的回答进行了置顶，方便大家交流讨论。
 
-## [06讲](http://https://time.geekbang.org/column/article/381423)
+### [06讲](http://https://time.geekbang.org/column/article/381423)
 
 题目：在 useCounter 这个例子中，我们是固定让数字每次加一。假如要做一个改进，允许灵活配置点击加号时应该加几，比如说每次加10，那么应该如何实现？
 
@@ -108,7 +108,7 @@ function useCounter(n) {
 
 ```
 
-## [07讲](http://https://time.geekbang.org/column/article/382459)
+### [07讲](http://https://time.geekbang.org/column/article/382459)
 
 题目：只考虑 Redux 部分，对于计数器应用，目前每次是固定加减1，如果要能够在每次调用时增加或减少指定的变量值，应该如何实现？
 

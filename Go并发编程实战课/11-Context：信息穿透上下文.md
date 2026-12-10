@@ -13,7 +13,7 @@
 
 不过，Go标准库中的Context功能还不止于此，它还提供了超时（Timeout）和取消（Cancel）的机制，下面就让我一一道来。
 
-# Context的来历
+## Context的来历
 
 在学习Context的功能之前呢，我先带你了解下它的来历。毕竟，知道了它的来龙去脉，我们才能应用得更加得心应手一些。
 
@@ -56,7 +56,7 @@ Go的开发者也注意到了“关于Context，存在一些争议”这件事�
 
 所以，我们需要掌握Context的具体用法，这样才能在不影响主要业务流程实现的时候，实现一些通用的信息传递，或者是能够和其它goroutine协同工作，提供timeout、cancel等机制。
 
-# Context基本使用方法
+## Context基本使用方法
 
 首先，我们来学习一下Context接口包含哪些方法，这些方法都是干什么用的。
 
@@ -115,11 +115,11 @@ func TODO() Context {
 
 其实官方的文档也是比较搞笑的，文档中强调key的类型不要使用string，结果接下来的例子中就是用string类型作为key的类型。你自己把握住这个要点就好，如果你能保证别人使用你的Context时不会和你定义的key冲突，那么key的类型就比较随意，因为你自己保证了不同包的key不会冲突，否则建议你尽量采用保守的unexported的类型。
 
-# 创建特殊用途Context的方法
+## 创建特殊用途Context的方法
 
 接下来，我会介绍标准库中几种创建特殊用途Context的方法：WithValue、WithCancel、WithTimeout和WithDeadline，包括它们的功能以及实现方式。
 
-## WithValue
+### WithValue
 
 WithValue基于parent Context生成一个新的Context，保存了一个key-value键值对。它常常用来传递上下文。
 
@@ -150,7 +150,7 @@ fmt.Println(ctx.Value("key1"))
 
 ![](images/304086/035a1b8e090184c1feba1ef194ec53fe.jpg)
 
-## WithCancel
+### WithCancel
 
 WithCancel 方法返回parent的副本，只是副本中的Done Channel是新建的对象，它的类型是cancelCtx。
 
@@ -189,7 +189,7 @@ var Canceled = errors.New("context canceled")
 
 ```
 
-## WithTimeout
+### WithTimeout
 
 WithTimeout其实是和WithDeadline一样，只不过一个参数是超时时间，一个参数是截止时间。超时时间加上当前时间，其实就是截止时间，因此，WithTimeout的实现是：
 
@@ -201,7 +201,7 @@ func WithTimeout(parent Context, timeout time.Duration) (Context, CancelFunc) {
 
 ```
 
-## WithDeadline
+### WithDeadline
 
 WithDeadline会返回一个parent的副本，并且设置了一个不晚于参数d的截止时间，类型为timerCtx（或者是cancelCtx）。
 
@@ -257,7 +257,7 @@ func slowOperationWithTimeout(ctx context.Context) (Result, error) {
 
 ```
 
-# 总结
+## 总结
 
 我们经常使用Context来取消一个goroutine的运行，这是Context最常用的场景之一，Context也被称为goroutine生命周期范围（goroutine-scoped）的Context，把Context传递给goroutine。但是，goroutine需要尝试检查Context的Done是否关闭了：
 
@@ -293,7 +293,7 @@ func main() {
 
 ![](images/304086/2dcbb1ca54c31b4f3e987b602a38e82b.jpg)
 
-# 思考题
+## 思考题
 
 使用WithCancel和WithValue写一个级联的使用Context的例子，验证一下parent Context被cancel后，子conext是否也立刻被cancel了。
 

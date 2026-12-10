@@ -3,7 +3,7 @@
 
 前两篇文章分享的是系统底层方面的内容，今天我们进入高手成长篇的第二部分——Java底层知识。
 
-# Java 字节码相关
+## Java 字节码相关
 
 首先，Java最黑科技的玩法就是字节码编程，也就是动态修改或是动态生成Java字节码。Java的字节码相当于汇编，其中的一些细节你可以从下面的这几个教程中学习。
 
@@ -30,7 +30,7 @@
 
 在JVM启动时，使用这样的命令行来引入你的jar文件： `java -javaagent:yourAwesomeAgent.jar -jar App.jar`。更为详细的文章你可以参看：“ [Java Code Geeks: Java Agents](https://www.javacodegeeks.com/2015/09/java-agents.html)”，你还可以看一下这个示例项目： [jvm-monitoring-agent](https://github.com/toptal/jvm-monitoring-agent) 或是 [EntryPointKR/Agent.java](https://gist.github.com/EntryPointKR/152f089f6f3884047abcd19d39297c9e)。如果想用ByteBuddy来玩，你可以看看这篇文章 “ [通过使用Byte Buddy，便捷地创建Java Agent](http://www.infoq.com/cn/articles/Easily-Create-Java-Agents-with-ByteBuddy)”。如果你想学习如何用Java Agent做监控，你可以看一下这个项目 [Stage Monitor](http://www.stagemonitor.org/)。
 
-# JVM 相关
+## JVM 相关
 
 接下来讲讲Java底层知识中另一个非常重要的内容——JVM。
 
@@ -53,7 +53,7 @@
 
 [Quick Tips for Fast Code on the JVM](https://gist.github.com/djspiewak/464c11307cabc80171c90397d4ec34ef) 也是一篇很不错的文章，里面有写出更快的Java代码的几个小提示，值得一读。
 
-# 小结
+## 小结
 
 好了，总结一下今天学到的内容。Java最黑科技的玩法就是字节码编程，也就是动态修改或是动态生成Java字节码。Java的字节码相当于汇编，学习其中的细节很有意思，为此我精心挑选了3篇文章，供你学习。我们一般不使用JVMTI操作字节码，而是用一些更好用的库，如asmtools、Byte Buddy和BiteScript等。使用字节码编程可以玩出很多高级玩法，其中最高级的玩法是在Java程序运行时进行字节码修改和代码注入。同时，我介绍了Java Agent技术，帮助你更好地实现这种高级玩法。
 

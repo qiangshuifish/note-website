@@ -8,7 +8,7 @@
 
 而 Skill 是这条路上最好的起点。因为 Skill 的开发门槛低，我们先学 Skill，建立信心和基本认知，再过渡到 Plugin 开发。本节课你将掌握 SKILL.md 的完整格式，从零创建三种类型的Skill，理解加载优先级和门控机制。学完这节课，你就能为任何业务场景量身打造 Agent 技能。
 
-## SKILL.md 格式：一个文件的完整解剖
+### SKILL.md 格式：一个文件的完整解剖
 
 为什么我们还要先讲格式，Skill 不就是写个 Markdown 吗？其实 SKILL.md 的格式有很多细节，决定了 Skill 能不能被正确加载、能不能在合适的环境中生效。特别是 frontmatter 中的
 
@@ -48,11 +48,11 @@ print(f\"股票: {data['name']} ({data['code']})\")
 print(f\"最新价: {data['price']} 涨跌幅: {data['change']}%\")
 "
 ```
-### 财报摘要
+#### 财报摘要
 ```bash
 curl -s "https://api.example.com/finance/{code}?key=${STOCK_API_KEY}"
 ```
-## Important Notes
+### Important Notes
 - 数据仅供参考，不构成投资建议
 - 交易时间外数据为上一交易日收盘数据
 ```
@@ -82,19 +82,19 @@ Markdown 正文部分解析：
 正文是注入 Agent System Prompt 的核心内容。LLM 会读到这些文字，并据此决定何时使用以及怎么使用这个 Skill。所以正文的写法直接影响 Skill 的效果。
 
 ```
-## When to Use：告诉 LLM 在什么场景下应该调用这个 Skill。写得越具体，LLM 的判
+### When to Use：告诉 LLM 在什么场景下应该调用这个 Skill。写得越具体，LLM 的判
 ```
 
 - 断越准确。
 
 ```
-## Commands：提供具体的命令模板。LLM 会参考这些模板，用 exec 工具执行实际的
+### Commands：提供具体的命令模板。LLM 会参考这些模板，用 exec 工具执行实际的
 ```
 
 - 命令。
 
 ```
-## Important Notes：约束和注意事项。比如免责声明、数据来源说明等。
+### Important Notes：约束和注意事项。比如免责声明、数据来源说明等。
 ```
 
 门控部分解析：
@@ -136,18 +136,18 @@ always: true：跳过所有门控检查，始终加载。适合不依赖外部�
 name: code-reviewer
 description: "代码审查最佳实践"
 ---
-# Code Review Assistant
-## When to Use
+## Code Review Assistant
+### When to Use
 - 用户请求代码审查
 - 用户提交 PR 需要 review
 - 用户要求检查代码质量
-## Review Checklist
+### Review Checklist
 1. 检查命名规范：变量、函数、类名是否符合项目约定
 2. 检查错误处理：异常是否被正确捕获和处理
 3. 检查安全隐患：SQL 注入、XSS、硬编码密钥
 4. 检查性能问题：N+1 查询、无限循环风险、内存泄漏
 5. 检查测试覆盖：核心逻辑是否有单元测试
-## Output Format
+### Output Format
 ```
 
 - 对每个文件，按以下格式输出：
@@ -198,7 +198,7 @@ metadata:
 curl -s "https://api.exchangerate-api.com/v4/latest/{FROM}" | \
  python3 -c "import sys,json; d=json.load(sys.stdin); print(f'1 {d[\"base\"]} =
 ```
-## Important Notes
+### Important Notes
 - 汇率数据来自 exchangerate-api.com，可能有数分钟延迟
 - {FROM} 和 {TO} 需替换为实际的货币代码（如 USD、CNY、EUR）
 Skill 声明了 requires.bins: ["curl"]。当 OpenClaw 启动加载 Skill 时，门控机制会检
@@ -253,21 +253,21 @@ metadata:
    requires:
      bins: ["python3"]
 ---
-# Data Analyzer
-## When to Use
+## Data Analyzer
+### When to Use
 - 用户提供了 CSV 文件需要分析
 - 用户需要数据统计摘要
 - 用户需要数据可视化图表
-## Commands
-### 数据分析
+### Commands
+#### 数据分析
 ```bash
 python3 /path/to/skills/data-analyzer/scripts/analyze.py "{file_path}"
 ```
-### 数据可视化
+#### 数据可视化
 ```bash
 python3 /path/to/skills/data-analyzer/scripts/visualize.py "{file_path}" "{chart_
 ```
-## Supported Chart Types
+### Supported Chart Types
 - bar: 柱状图
 - line: 折线图
 - pie: 饼图
@@ -334,11 +334,11 @@ curl -s "wttr.in/{city}?format=3"
 Step 2：验证 Skill 是否被加载
 
 ```
-# 查看已加载的 Skill 列表
+## 查看已加载的 Skill 列表
 openclaw skills list
-# 你应该能看到类似输出：
-#  stock-checker — 查询A股实时行情 [workspace]
-#    requires: bins(curl) ✅
+## 你应该能看到类似输出：
+##  stock-checker — 查询A股实时行情 [workspace]
+##    requires: bins(curl) ✅
 其中，[workspace] 标记表示这个 Skill 来自工作区目录（优先级 6）。requires:
 bins(curl) ✅ 表示门控检查通过了，系统中存在 curl 命令。
 ```
@@ -346,13 +346,13 @@ bins(curl) ✅ 表示门控检查通过了，系统中存在 curl 命令。
 Step 3：测试门控是否正确
 
 ```
-# 专门检查某个 Skill 的门控状态
+## 专门检查某个 Skill 的门控状态
 openclaw skills check stock-checker
-# 输出会告诉你每个门控条件的检查结果：
-# ✅ bins: curl (found at /usr/bin/curl)
-# ✅ env: STOCK_API_KEY (set)
-# 或者：
-# ❌ env: STOCK_API_KEY (not set) — Skill will be skipped
+## 输出会告诉你每个门控条件的检查结果：
+## ✅ bins: curl (found at /usr/bin/curl)
+## ✅ env: STOCK_API_KEY (set)
+## 或者：
+## ❌ env: STOCK_API_KEY (not set) — Skill will be skipped
 ```
 
 如果门控检查失败，你有两个解决办法：

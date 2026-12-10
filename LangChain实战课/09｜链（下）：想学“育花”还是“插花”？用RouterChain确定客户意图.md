@@ -4,7 +4,7 @@
 
 上一节课中，我带着你学习了 Chain 的基本概念，还使用了 LLMChain 和 SequencialChain，这一节课，我们再来看看其他类型的一些 Chain 的用法。
 
-## 任务设定
+### 任务设定
 
 首先，还是先看一下今天要完成一个什么样的任务。
 
@@ -22,7 +22,7 @@
 
 当然我们的运营过程会遇到更多种类的问题，你只需要通过同样的方法扩充逻辑即可。
 
-## 整体框架
+### 整体框架
 
 RouterChain，也叫路由链，能动态选择用于给定输入的下一个链。我们会根据用户的问题内容，首先使用路由器链确定问题更适合哪个处理模板，然后将问题发送到该处理模板进行回答。如果问题不适合任何已定义的处理模板，它会被发送到默认链。
 
@@ -44,11 +44,11 @@ RouterChain，也叫路由链，能动态选择用于给定输入的下一个链
 
 7. 构建多提示链：使用 MultiPromptChain 将 LLM 路由链、目标链和默认链组合在一起，形成一个完整的决策系统。
 
-## 具体实现
+### 具体实现
 
 下面，就是用路由链自动选择处理模板的具体代码实现。
 
-### 构建提示信息的模板
+#### 构建提示信息的模板
 
 首先，我们针对两种场景，构建两个提示信息的模板。
 
@@ -74,7 +74,7 @@ prompt_infos = [
    }]
 ```
 
-### 初始化语言模型
+#### 初始化语言模型
 
 接下来，我们初始化语言模型。
 
@@ -86,7 +86,7 @@ os.environ["OPENAI_API_KEY"] = '你的OpenAI Key'
 llm = OpenAI()
 ```
 
-### 构建目标链
+#### 构建目标链
 
 下面，我们循环 prompt_infos 这个列表，构建出两个目标链，分别负责处理不同的问题。
 
@@ -122,7 +122,7 @@ validate_template=True
 
 对于每个场景，我们创建一个 LLMChain（语言模型链）。每个链会根据其场景模板生成对应的提示，然后将这个提示送入语言模型获取答案。
 
-### 构建路由链
+#### 构建路由链
 
 下面，我们构建路由链，负责查看用户输入的问题，确定问题的类型。
 
@@ -262,7 +262,7 @@ template_format 指定模板的格式，这里是 "f-string"。
 除了处理目标链和路由链之外，我们还需要准备一个默认链。如果路由链没有找到适合的链，那么，就以默认链进行处理。
 
 ```
-# 构建默认链
+## 构建默认链
 from langchain.chains import ConversationChain
 default_chain = ConversationChain(llm=llm,
                                  output_key="text",
@@ -303,7 +303,7 @@ weather_chain, 'news': news_chain}。在这里，weather_chain 可能专门处�
 实现代码如下：
 
 ```
-# 构建多提示链
+## 构建多提示链
 from langchain.chains.router import MultiPromptChain
 chain = MultiPromptChain(
    router_chain=router_chain,

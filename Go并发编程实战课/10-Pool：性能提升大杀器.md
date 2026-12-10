@@ -17,7 +17,7 @@ Go标准库中提供了一个通用的Pool数据结构，也就是sync.Pool，�
 
 除此之外，我还会专门介绍一个池的应用场景： Worker Pool，或者叫做goroutine pool，这也是常用的一种并发模式，可以使用有限的goroutine资源去处理大量的业务数据。
 
-# sync.Pool
+## sync.Pool
 
 首先，我们来学习下标准库提供的sync.Pool数据类型。
 
@@ -30,7 +30,7 @@ sync.Pool数据类型用来保存一组可独立访问的 **临时** 对象。�
 1. sync.Pool本身就是线程安全的，多个goroutine可以并发地调用它的方法存取对象；
 2. sync.Pool不可在使用之后再复制使用。
 
-## sync.Pool的使用方法
+### sync.Pool的使用方法
 
 知道了sync.Pool这个数据类型的特点，接下来，我们来学习下它的使用方法。其实，这个数据类型不难，它只提供了三个对外的方法：New、Get和Put。
 
@@ -72,7 +72,7 @@ func PutBuffer(buf *bytes.Buffer) {
 
 除了Hugo，这段buffer池的代码非常常用。很可能你在阅读其它项目的代码的时候就碰到过，或者是你自己实现buffer池的时候也会这么去实现，但是请你注意了，这段代码是有问题的，你一定不要将上面的代码应用到实际的产品中。它可能会有内存泄漏的问题，下面我会重点讲这个问题。
 
-## 实现原理
+### 实现原理
 
 了解了sync.Pool的基本使用方法，下面我们就来重点学习下它的实现。
 
@@ -126,7 +126,7 @@ func poolCleanup() {
 - private，代表一个缓存的元素，而且只能由相应的一个P存取。因为一个P同时只能执行一个goroutine，所以不会有并发的问题。
 - shared，可以由任意的P访问，但是只有本地的P才能pushHead/popHead，其它P可以popTail，相当于只有一个本地的P作为生产者（Producer），多个P作为消费者（Consumer），它是使用一个local-free的queue列表实现的。
 
-### Get方法
+#### Get方法
 
 我们来看看Get方法的具体实现原理。
 
@@ -202,7 +202,7 @@ func (p *Pool) getSlow(pid int) interface{} {
 
 这里我没列出pin代码的实现，你只需要知道，pin方法会将此goroutine固定在当前的P上，避免查找元素期间被其它的P执行。固定的好处就是查找元素期间直接得到跟这个P相关的local。有一点需要注意的是，pin方法在执行的时候，如果跟这个P相关的local还没有创建，或者运行时P的数量被修改了的话，就会新创建local。
 
-### Put方法
+#### Put方法
 
 我们来看看Put方法的具体实现原理。
 
@@ -226,11 +226,11 @@ func (p *Pool) Put(x interface{}) {
 
 Put的逻辑相对简单，优先设置本地private，如果private字段已经有值了，那么就把此元素push到本地队列中。
 
-## sync.Pool的坑
+### sync.Pool的坑
 
 到这里，我们就掌握了sync.Pool的使用方法和实现原理，接下来，我要再和你聊聊容易踩的两个坑，分别是内存泄漏和内存浪费。
 
-### 内存泄漏
+#### 内存泄漏
 
 这节课刚开始的时候，我讲到，可以使用sync.Pool做buffer池，但是，如果用刚刚的那种方式做buffer池的话，可能会有内存泄漏的风险。为啥这么说呢？我们来分析一下。
 
@@ -246,7 +246,7 @@ package fmt中也有这个问题，修改方法是一样的，超过一定大小
 
 在使用sync.Pool回收buffer的时候， **一定要检查回收的对象的大小。** 如果buffer太大，就不要回收了，否则就太浪费了。
 
-### 内存浪费
+#### 内存浪费
 
 除了内存泄漏以外，还有一种浪费的情况，就是池子中的buffer都比较大，但在实际使用的时候，很多时候只需要一个小的buffer，这也是一种浪费现象。接下来，我就讲解一下这种情况的处理方法。
 
@@ -260,7 +260,7 @@ YouTube开源的知名项目vitess中提供了 [bucketpool](https://github.com/v
 
 ![](images/301716/c5cd474aa53fe57e0722d840a6c7f308.png)
 
-# 第三方库
+## 第三方库
 
 除了这种分层的为了节省空间的buffer设计外，还有其它的一些第三方的库也会提供buffer池的功能。接下来我带你熟悉几个常用的第三方的库。
 
@@ -282,13 +282,13 @@ bpool最大的特色就是能够保持池子中元素的数量，一旦Put的数
 
 bpool是基于Channel实现的，不像sync.Pool为了提高性能而做了很多优化，所以，在性能上比不过sync.Pool。不过，它提供了限制Pool容量的功能，所以，如果你想控制Pool的容量的话，可以考虑这个库。
 
-# 连接池
+## 连接池
 
 Pool的另一个很常用的一个场景就是保持TCP的连接。一个TCP的连接创建，需要三次握手等过程，如果是TLS的，还会需要更多的步骤，如果加上身份认证等逻辑的话，耗时会更长。所以，为了避免每次通讯的时候都新创建连接，我们一般会建立一个连接的池子，预先把连接创建好，或者是逐步把连接放在池子中，减少连接创建的耗时，从而提高系统的性能。
 
 事实上，我们很少会使用sync.Pool去池化连接对象，原因就在于，sync.Pool会无通知地在某个时候就把连接移除垃圾回收掉了，而我们的场景是需要长久保持这个连接，所以，我们一般会使用其它方法来池化连接，比如接下来我要讲到的几种需要保持长连接的Pool。
 
-## 标准库中的http client池
+### 标准库中的http client池
 
 标准库的http.Client是一个http client的库，可以用它来访问web服务器。为了提高性能，这个Client的实现也是通过池的方法来缓存一定数量的连接，以便后续重用这些连接。
 
@@ -296,7 +296,7 @@ http.Client实现连接池的代码是在Transport类型中，它使用idleConn�
 
 ![](images/301716/141ced98a81466b793b0f90b9652afec.png)
 
-## TCP连接池
+### TCP连接池
 
 最常用的一个TCP连接池是fatih开发的 [fatih/pool](https://github.com/fatih/pool)，虽然这个项目已经被fatih归档（Archived），不再维护了，但是因为它相当稳定了，我们可以开箱即用。即使你有一些特殊的需求，也可以fork它，然后自己再做修改。
 
@@ -372,7 +372,7 @@ current := p.Len()
 
 ```
 
-## 数据库连接池
+### 数据库连接池
 
 标准库sql.DB还提供了一个通用的数据库的连接池，通过MaxOpenConns和MaxIdleConns控制最大的连接数和最大的idle的连接数。默认的MaxIdleConns是2，这个数对于数据库相关的应用来说太小了，我们一般都会调整它。
 
@@ -382,7 +382,7 @@ DB的freeConn保存了idle的连接，这样，当我们获取数据库连接的
 
 ![](images/301716/d043yyd649a216fe37885yy4e03af3b5.png)
 
-## Memcached Client连接池
+### Memcached Client连接池
 
 Brad Fitzpatrick是知名缓存库Memcached的原作者，前Go团队成员。 [gomemcache](https://github.com/bradfitz/gomemcache) 是他使用Go开发的Memchaced的客户端，其中也用了连接池的方式池化Memcached的连接。接下来让我们看看它的连接池的实现。
 
@@ -422,7 +422,7 @@ gomemcache Client有一个freeconn的字段，用来保存空闲的连接。当�
 
 ```
 
-# Worker Pool
+## Worker Pool
 
 最后，我再讲一个Pool应用得非常广泛的场景。
 
@@ -451,7 +451,7 @@ Worker的实现也是五花八门的：
 
 其实，你也可以自己去开发自己的Worker Pool，但是，对于我这种“懒惰”的人来说，只要满足我的实际需求，我还是倾向于从这个几个常用的库中选择一个来使用。所以，我建议你也从常用的库中进行选择。
 
-# 总结
+## 总结
 
 Pool是一个通用的概念，也是解决对象重用和预先分配的一个常用的优化手段。即使你自己没在项目中直接使用过，但肯定在使用其它库的时候，就享受到应用Pool的好处了，比如数据库的访问、http API的请求等等。
 
@@ -463,7 +463,7 @@ Pool是一个通用的概念，也是解决对象重用和预先分配的一个�
 
 ![](images/301716/58358f16bcee0281b55299f0386e17aa.jpg)
 
-# 思考题
+## 思考题
 
 在标准库net/rpc包中，Server端需要解析大量客户端的请求（ [Request](https://github.com/golang/go/blob/master/src/net/rpc/server.go#L171)），这些短暂使用的Request是可以重用的。请你检查相关的代码，看看Go开发者都使用了什么样的方式来重用这些对象。
 

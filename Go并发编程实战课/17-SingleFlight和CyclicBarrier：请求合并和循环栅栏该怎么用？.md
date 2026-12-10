@@ -5,7 +5,7 @@
 
 其实，它们两个并没有直接的关系，只是内容相对来说比较少，所以我打算用最短的时间带你掌握它们。一节课就能掌握两个“武器”，是不是很高效？
 
-# 请求合并SingleFlight
+## 请求合并SingleFlight
 
 SingleFlight是Go开发组提供的一个扩展并发原语。它的作用是，在处理多个goroutine同时调用同一个函数的时候，只让一个goroutine去调用这个函数，等到这个goroutine返回结果的时候，再把结果返回给这几个同时调用的goroutine，这样可以减少并发调用的数量。
 
@@ -15,7 +15,7 @@ SingleFlight是Go开发组提供的一个扩展并发原语。它的作用是，
 
 如果你学会了SingleFlight，在面对秒杀等大并发请求的场景，而且这些请求都是读请求时，你就可以把这些请求合并为一个请求，这样，你就可以将后端服务的压力从n降到1。尤其是在面对后端是数据库这样的服务的时候，采用 SingleFlight可以极大地提高性能。那么，话不多说，就让我们开始学习SingleFlight吧。
 
-## 实现原理
+### 实现原理
 
 SingleFlight使用互斥锁Mutex和Map来实现。Mutex提供并发时的读写保护，Map用来保存同一个key的正在处理（in flight）的请求。
 
@@ -106,7 +106,7 @@ doCall方法会实际调用函数fn：
 
 Go标准库的代码中就有一个SingleFlight的 [实现](https://github.com/golang/go/blob/50bd1c4d4eb4fac8ddeb5f063c099daccfb71b26/src/internal/singleflight/singleflight.go)，而扩展库中的SingleFlight就是在标准库的代码基础上改的，逻辑几乎一模一样，我就不多说了。
 
-## 应用场景
+### 应用场景
 
 了解了SingleFlight的实现原理，下面我们来看看它都应用于什么场景中。
 
@@ -190,7 +190,7 @@ SingleFlight的作用是，在加载一个缓存项的时候，合并对同一�
 
 总结来说，使用SingleFlight时，可以通过合并请求的方式降低对下游服务的并发压力，从而提高系统的性能，常常用于缓存系统中。最后，我想给你留一个思考题，你觉得，SingleFlight能不能合并并发的写操作呢？
 
-# 循环栅栏CyclicBarrier
+## 循环栅栏CyclicBarrier
 
 接下来，我再给你介绍另外一个并发原语：循环栅栏（CyclicBarrier），它常常应用于重复进行一组goroutine同时执行的场景中。
 
@@ -210,7 +210,7 @@ WaitGroup更适合用在“一个goroutine等待一组goroutine到达同一个�
 
 好了，了解了CyclicBarrier的应用场景和功能，下面我们来学习下它的具体实现。
 
-## 实现原理
+### 实现原理
 
 CyclicBarrier有两个初始化方法：
 
@@ -251,7 +251,7 @@ type CyclicBarrier interface {
 
 有一道非常经典的并发编程的题目，非常适合使用循环栅栏，下面我们来看一下。
 
-## 并发趣题：一氧化二氢制造工厂
+### 并发趣题：一氧化二氢制造工厂
 
 题目是这样的：
 
@@ -401,7 +401,7 @@ func TestWaterFactory(t *testing.T) {
 
 ```
 
-# 总结
+## 总结
 
 每一个并发原语都有它存在的道理，也都有它应用的场景。
 
@@ -457,7 +457,7 @@ func (h2o *H2O) oxygen(releaseOxygen func()) {
 
 ![](images/309098/826f346ac0ccd687dc5d9bcc46621d4f.jpg)
 
-# 思考题
+## 思考题
 
 如果大自然的搬运工工厂生产的液体是双氧水（双氧水分子是两个氢原子和两个氧原子），你又该怎么实现呢？
 

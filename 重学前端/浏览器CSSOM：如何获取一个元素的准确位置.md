@@ -17,7 +17,7 @@ DOM中的所有的属性都是用来表现语义的属性，CSSOM的则都是表
 
 在今天的文章中，我来分别为你介绍这两部分的API。
 
-## CSSOM
+### CSSOM
 
 首先我们来介绍下CSS中样式表的模型，也就是CSSOM的本体。
 
@@ -99,11 +99,11 @@ window.getComputedStyle(elt, pseudoElt);
 
 好了，到此为止，我们可以使用CSSOM API自由地修改页面已经生效的样式表了。接下来，我们来一起关注一下视图的问题。
 
-## CSSOM View
+### CSSOM View
 
 CSSOM View 这一部分的API，可以视为DOM API的扩展，它在原本的Element接口上，添加了显示相关的功能，这些功能，又可以分成三个部分：窗口部分，滚动部分和布局部分，下面我来分别带你了解一下。
 
-## 窗口 API
+### 窗口 API
 
 窗口API用于操作浏览器窗口的位置、尺寸等。
 
@@ -121,11 +121,11 @@ window.open("about:blank", "_blank" ,"width=100,height=100,left=100,right=100" )
 
 一些浏览器出于安全考虑没有实现，也不适用于移动端浏览器，这部分你仅需简单了解即可。下面我们来了解一下滚动API。
 
-## 滚动 API
+### 滚动 API
 
 要想理解滚动，首先我们必须要建立一个概念，在PC时代，浏览器可视区域的滚动和内部元素的滚动关系是比较模糊的，但是在移动端越来越重要的今天，两者必须分开看待，两者的性能和行为都有区别。
 
-### 视口滚动API
+#### 视口滚动API
 
 可视区域（视口）滚动行为由window对象上的一组API控制，我们先来了解一下：
 
@@ -145,7 +145,7 @@ document.addEventListener("scroll", function(event){
 
 视口滚动API是页面的顶层容器的滚动，大部分移动端浏览器都会采用一些性能优化，它和元素滚动不完全一样，请大家一定建立这个区分的意识。
 
-### 元素滚动API
+#### 元素滚动API
 
 接下来我们来认识一下元素滚动API，在Element类（参见DOM部分），为了支持滚动，加入了以下API。
 
@@ -168,11 +168,11 @@ element.addEventListener("scroll", function(event){
 
 这里你需要注意一点，元素部分的API设计与视口滚动命名风格上略有差异，你在使用的时候不要记混。
 
-## 布局API
+### 布局API
 
 最后我们来介绍一下布局API，这是整个CSSOM中最常用到的部分，我们同样要分成全局API和元素上的API。
 
-### 全局尺寸信息
+#### 全局尺寸信息
 
 window对象上提供了一些全局的尺寸信息，它是通过属性来提供的，我们一起来了解一下来这些属性。
 
@@ -191,7 +191,7 @@ window对象上提供了一些全局的尺寸信息，它是通过属性来提�
 
 虽然window有这么多相关信息，在我看来，我们主要使用的是innerHeight、innerWidth和devicePixelRatio三个属性，因为我们前端开发工作只需要跟视口打交道，其它信息大概了解即可。
 
-### 元素的布局信息
+#### 元素的布局信息
 
 最后我们来到了本节课一开始提到的问题，我们是否能够取到一个元素的宽（width）和高（height）呢？
 
@@ -221,7 +221,7 @@ var offsetX = document.documentElement.getBoundingClientRect().x - element.getBo
 
 这两个API的兼容性非常好，定义又非常清晰，建议你如果是用JavaScript实现视觉效果时，尽量使用这两个API。
 
-## 结语
+### 结语
 
 今天我们一起学习了CSSOM这一类型的API。我们首先就说到了，就像HTML和CSS分别承担了语义和表现的分工，DOM和CSSOM也有语义和表现的分工。
 
@@ -229,6 +229,6 @@ CSSOM是CSS的对象模型，在W3C标准中，它包含两个部分：描述样
 
 最后留给你一个问题，写好欢迎留言来讨论，请找一个网页，用我们今天讲的API，把页面上的所有盒的轮廓画到一个canvas元素上。
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/86117/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)

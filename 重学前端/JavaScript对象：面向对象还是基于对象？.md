@@ -18,7 +18,7 @@
 
 那么，在本篇文章中，我会尝试让你去理解面向对象和JavaScript中的面向对象究竟是什么。
 
-## 什么是面向对象？
+### 什么是面向对象？
 
 我们先来说说什么是对象，因为翻译的原因，中文语境下我们很难理解“对象”的真正含义。事实上，Object（对象）在英文中，是一切事物的总称，这和面向对象编程的抽象思维有互通之处。
 
@@ -54,7 +54,7 @@
 
 首先我们来了解一下JavaScript是如何设计对象模型的。
 
-## JavaScript 对象的特征
+### JavaScript 对象的特征
 
 在我看来，不论我们使用什么样的编程语言，我们都先应该去理解对象的本质特征（参考Grandy Booch《面向对象分析与设计》）。总结来看，对象有如下几个特点。
 
@@ -106,7 +106,7 @@
 
 为了提高抽象能力，JavaScript的属性被设计成比别的语言更加复杂的形式，它提供了数据属性和访问器属性（getter/setter）两类。
 
-## JavaScript对象的两类属性
+### JavaScript对象的两类属性
 
 对JavaScript来说，属性并非只是简单的名称和值，JavaScript用一组特征（attribute）来描述属性（property）。
 
@@ -185,7 +185,7 @@ JavaScript语言标准也已经明确说明，JavaScript是一门面向对象的
 
 所以，我们应该在理解其设计思想的基础上充分挖掘它的能力，而不是机械地模仿其它语言。
 
-## 结语
+### 结语
 
 要想理解JavaScript对象，必须清空我们脑子里“基于类的面向对象”相关的知识，回到人类对对象的朴素认知和面向对象的语言无关基础理论，我们就能够理解JavaScript面向对象设计的思路。
 
@@ -197,6 +197,6 @@ JavaScript语言标准也已经明确说明，JavaScript是一门面向对象的
 
 你还知道哪些面向对象语言，它们的面向对象系统是怎样的？请留言告诉我吧！
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/79319/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)

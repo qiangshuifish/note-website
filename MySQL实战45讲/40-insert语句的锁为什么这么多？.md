@@ -5,7 +5,7 @@
 
 那么，今天这篇文章，我们就一起来聊聊这个话题。
 
-# insert … select 语句
+## insert … select 语句
 
 我们先从昨天的问题说起吧。表t和t2的表结构、初始化数据语句如下，今天的例子我们还是针对这两个表展开。
 
@@ -54,7 +54,7 @@ insert into t2(c,d) select c,d from t;
 
 这个语句到了备库执行，就会把id=-1这一行也写到表t2中，出现主备不一致。
 
-# insert 循环写入
+## insert 循环写入
 
 当然了，执行insert … select 的时候，对目标表也不是锁全表，而是只锁住需要访问的资源。
 
@@ -145,7 +145,7 @@ drop table temp_t;
 
 ```
 
-# insert 唯一键冲突
+## insert 唯一键冲突
 
 前面的两个例子是使用insert … select的情况，接下来我要介绍的这个例子就是最常见的insert语句出现唯一键冲突的情况。
 
@@ -190,7 +190,7 @@ drop table temp_t;
 
 图8 状态变化图--死锁
 
-# insert into … on duplicate key update
+## insert into … on duplicate key update
 
 上面这个例子是主键冲突后直接报错，如果是改写成
 
@@ -215,7 +215,7 @@ insert into t values(11,10,10) on duplicate key update d=100;
 
 需要注意的是，执行这条语句的affected rows返回的是2，很容易造成误解。实际上，真正更新的只有一行，只是在代码实现上，insert和update都认为自己成功了，update计数加了1， insert计数也加了1。
 
-# 小结
+## 小结
 
 今天这篇文章，我和你介绍了几种特殊情况下的insert语句。
 
@@ -231,7 +231,7 @@ insert 语句如果出现唯一键冲突，会在冲突的唯一值上加共享�
 
 你可以把你的经验和分析写在评论区，我会在下一篇文章的末尾选取有趣的评论来和你一起分析。感谢你的收听，也欢迎你把这篇文章分享给更多的朋友一起阅读。
 
-# 上期问题时间
+## 上期问题时间
 
 我们已经在文章中回答了上期问题。
 

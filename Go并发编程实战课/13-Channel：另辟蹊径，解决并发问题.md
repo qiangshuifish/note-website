@@ -5,7 +5,7 @@ Channel是Go语言内建的first-class类型，也是Go语言与众不同的特�
 
 所以，这节课，我们就来学习下Channel。
 
-# Channel的发展
+## Channel的发展
 
 要想了解Channel这种Go编程语言中的特有的数据结构，我们要追溯到CSP模型，学习一下它的历史，以及它对Go创始人设计Channel类型的影响。
 
@@ -19,7 +19,7 @@ CSP最早出现于计算机科学家Tony Hoare 在1978年发表的 [论文](http
 
 Channel和Go的另一个独特的特性goroutine一起为并发编程提供了优雅的、便利的、与传统并发控制不同的方案，并演化出很多并发模式。接下来，我们就来看一看Channel的应用场景。
 
-# Channel的应用场景
+## Channel的应用场景
 
 首先，我想先带你看一条Go语言中流传很广的谚语：
 
@@ -45,7 +45,7 @@ Channel和Go的另一个独特的特性goroutine一起为并发编程提供了�
 
 下面，我们来具体学习下Channel的基本用法。
 
-# Channel基本用法
+## Channel基本用法
 
 你可以往Channel中发送数据，也可以从Channel中接收数据，所以，Channel类型（为了说起来方便，我们下面都把Channel叫做chan）分为 **只能接收**、 **只能发送**、 **既可以接收又可以发送** 三种类型。下面是它的语法定义：
 
@@ -163,11 +163,11 @@ chan还可以应用于for-range语句中，比如：
 
 好了，到这里，Channel的基本用法，我们就学完了。下面我从代码实现的角度分析chan类型的实现。毕竟，只有掌握了原理，你才能真正地用好它。
 
-# Channel的实现原理
+## Channel的实现原理
 
 接下来，我会给你介绍chan的数据结构、初始化的方法以及三个重要的操作方法，分别是send、recv和close。通过学习Channel的底层实现，你会对Channel的功能和异常情况有更深的理解。
 
-## chan数据结构
+### chan数据结构
 
 chan类型的数据结构如下图所示，它的数据类型是 [runtime.hchan](https://github.com/golang/go/blob/master/src/runtime/chan.go#L32)。
 
@@ -184,7 +184,7 @@ chan类型的数据结构如下图所示，它的数据类型是 [runtime.hchan]
 - recvq：chan是多生产者多消费者的模式，如果消费者因为没有数据可读而被阻塞了，就会被加入到recvq队列中。
 - sendq：如果生产者因为buf满了而阻塞，会被加入到sendq队列中。
 
-## 初始化
+### 初始化
 
 Go在编译的时候，会根据容量的大小选择调用makechan64，还是makechan。
 
@@ -234,7 +234,7 @@ func makechan(t *chantype, size int) *hchan {
 
 最终，针对不同的容量和元素类型，这段代码分配了不同的对象来初始化hchan对象的字段，返回hchan对象。
 
-## send
+### send
 
 Go在编译发送数据给chan的时候，会把send语句转换成chansend1函数，chansend1函数会调用chansend，我们分段学习它的逻辑：
 
@@ -327,7 +327,7 @@ func chansend(c *hchan, ep unsafe.Pointer, block bool, callerpc uintptr) bool {
 
 第六部分是处理buf满的情况。如果buf满了，发送者的goroutine就会加入到发送者的等待队列中，直到被唤醒。这个时候，数据或者被取走了，或者chan被close了。
 
-## recv
+### recv
 
 在处理从chan中接收数据时，Go会把代码转换成chanrecv1函数，如果要返回两个返回值，会转换成chanrecv2，chanrecv1函数和chanrecv2会调用chanrecv。我们分段学习它的逻辑：
 
@@ -424,7 +424,7 @@ chanrecv1和chanrecv2传入的block参数的值是true，都是阻塞方式，�
 
 第六部分是处理buf中没有元素的情况。如果没有元素，那么当前的receiver就会被阻塞，直到它从sender中接收了数据，或者是chan被close，才返回。
 
-## close
+### close
 
 通过close函数，可以把chan关闭，编译器会替换成closechan方法的调用。
 
@@ -478,7 +478,7 @@ chanrecv1和chanrecv2传入的block参数的值是true，都是阻塞方式，�
 
 掌握了Channel的基本用法和实现原理，下面我再来给你讲一讲容易犯的错误。你一定要认真看，毕竟，这些可都是帮助你避坑的。
 
-# 使用Channel容易犯的错误
+## 使用Channel容易犯的错误
 
 根据2019年第一篇全面分析Go并发Bug的 [论文](https://songlh.github.io/paper/go-study.pdf)，那些知名的Go项目中使用Channel所犯的Bug反而比传统的并发原语的Bug还要多。主要有两个原因：一个是，Channel的概念还比较新，程序员还不能很好地掌握相应的使用方法和最佳实践；第二个是，Channel有时候比传统的并发原语更复杂，使用起来很容易顾此失彼。
 
@@ -529,7 +529,7 @@ Go的开发者极力推荐使用Channel，不过，这两年，大家意识到�
 5. 需要和Select语句结合，使用Channel；
 6. 需要和超时配合时，使用Channel和Context。
 
-# 它们踩过的坑
+## 它们踩过的坑
 
 接下来，我带你围观下知名Go项目的Channel相关的Bug。
 
@@ -557,7 +557,7 @@ Go的开发者极力推荐使用Channel，不过，这两年，大家意识到�
 
 ![](images/304188/650f0911b1c7278cc0438c85bbc4yy21.png)
 
-# 总结
+## 总结
 
 chan的值和状态有多种情况，而不同的操作（send、recv、close）又可能得到不同的结果，这是使用chan类型时经常让人困惑的地方。
 
@@ -567,7 +567,7 @@ chan的值和状态有多种情况，而不同的操作（send、recv、close）
 
 ![](images/304188/5108954ea36559860e5e5aaa42b2f998.jpg)
 
-# 思考题
+## 思考题
 
 1. 有一道经典的使用Channel进行任务编排的题，你可以尝试做一下：有四个goroutine，编号为1、2、3、4。每秒钟会有一个goroutine打印出它自己的编号，要求你编写一个程序，让输出的编号总是按照1、2、3、4、1、2、3、4、……的顺序打印出来。
 

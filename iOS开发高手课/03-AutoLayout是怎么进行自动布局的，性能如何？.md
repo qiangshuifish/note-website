@@ -13,7 +13,7 @@ Auto Layout ，是苹果公司提供的一个基于约束布局，动态计算�
 
 就着这三个问题，我们就来详细聊聊 Auto Layout 吧。
 
-# Auto Layout的来历
+## Auto Layout的来历
 
 ![](images/85332/fa8980b42e736a3bbbb3fd4cfa5d48a4.png)
 
@@ -32,7 +32,7 @@ Cassowary 算法由 Alan Borning、Kim Marriott、Peter Stuckey 等人在“ [So
 
 由于 Cassowary 算法本身的先进性，更多的开发者将 Cassowary 运用到了各个开发语言中，比如 JavaScript、.NET、Java、Smalltalk、C++都有对应的库。
 
-# Auto Layout 的生命周期
+## Auto Layout 的生命周期
 
 Auto Layout 不只有布局算法 Cassowary，还包含了布局在运行时的生命周期等一整套布局引擎系统，用来统一管理布局的创建、更新和销毁。了解 Auto Layout 的生命周期，是理解它的性能相关话题的基础。这样，在遇到问题，特别是性能问题时，我们才能从根儿上找到原因，从而避免或改进类似的问题。
 
@@ -54,7 +54,7 @@ Deferred Layout Pass的主要作用是做容错处理。如果有些视图在更
 
 接下来，我就跟你分析下 Auto Layout 的性能问题。
 
-# Auto Layout 性能问题
+## Auto Layout 性能问题
 
 Auto Layout的性能是否有问题，我们先看看苹果公司自己是怎么说的吧。
 
@@ -96,7 +96,7 @@ Auto Layout的性能是否有问题，我们先看看苹果公司自己是怎么
 
 最后，为了更好地使用Auto Layout，我再来和你说说如何提高它的易用性。
 
-# Auto Layout 的易用性
+## Auto Layout 的易用性
 
 除了性能这个心结外，很多开发者直到现在还不愿意使用 Auto Layout的另一个原因，据我了解就是它还存在原生写法不易用的问题。
 
@@ -141,7 +141,7 @@ DSL 代码很简洁，如下所示：
 
 可以看到，嵌套视图通过简单的 DSL 也能很好地表现出来。详细的使用说明和代码实现，你可以在这里查看： [https://github.com/ming1016/STMAssembleView](https://github.com/ming1016/STMAssembleView)
 
-# 小结
+## 小结
 
 今天这篇文章，我和你说了 Auto Layout 背后使用的Cassowary算法。同时，我也和你说了苹果公司经过一番努力，终于在 iOS 12 上用到了Cassowary算法的界面更新策略，使得 Auto Layout 的性能得到了大幅提升。
 
@@ -151,7 +151,7 @@ DSL 代码很简洁，如下所示：
 
 其实细细想来，这非常有道理。这次 Auto Layout 的升级就是一个很好的例子，你的代码一行不变就能享受到耗时从指数级下降到线性的性能提升。而很多第三方库，会随着 iOS 系统升级失去原有的优势。
 
-# 课后小作业
+## 课后小作业
 
 请你参考 [VFL的手册](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html)，编写一个基于 UIStackView 的 DSL。
 

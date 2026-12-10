@@ -29,7 +29,7 @@ create user 'ua'&#64;'%' identified by 'pa';
 
 在MySQL中，用户权限是有不同的范围的。接下来，我就按照用户权限范围从大到小的顺序依次和你说明。
 
-# 全局权限
+## 全局权限
 
 全局权限，作用于整个MySQL实例，这些权限信息保存在mysql库的user表里。如果我要给用户ua赋一个最高权限的话，语句是这么写的：
 
@@ -70,7 +70,7 @@ revoke all privileges on *.* from 'ua'&#64;'%';
 2. 内存里，从数组acl\_users中找到这个用户对应的对象，将access的值修改为0。
 
 
-# db权限
+## db权限
 
 除了全局权限，MySQL也支持库级别的权限定义。如果要让用户ua拥有库db1的所有权限，可以执行下面这条命令：
 
@@ -112,7 +112,7 @@ grant操作对于已经存在的连接的影响，在全局权限和基于db的�
 
 你可以看到在T6时刻，session C和session B对表t的操作逻辑是一样的。但是session B报错，而session C可以执行成功。这是因为session C在T2 时刻执行的use db1，拿到了这个库的权限，在切换出db1库之前，session C对这个库就一直有权限。
 
-# 表权限和列权限
+## 表权限和列权限
 
 除了db级别的权限外，MySQL支持更细粒度的表权限和列权限。其中，表权限定义存放在表mysql.tables\_priv中，列权限定义存放在表mysql.columns\_priv中。这两类权限，组合起来存放在内存的hash结构column\_priv\_hash中。
 
@@ -140,7 +140,7 @@ flush privileges命令会清空acl\_users数组，然后从mysql.user表中读�
 
 **因此，正常情况下，grant命令之后，没有必要跟着执行flush privileges命令。**
 
-# flush privileges使用场景
+## flush privileges使用场景
 
 那么，flush privileges是在什么时候使用呢？显然，当数据表中的权限数据跟内存中的权限数据不一致的时候，flush privileges语句可以用来重建内存数据，达到一致状态。
 
@@ -167,7 +167,7 @@ flush privileges命令会清空acl\_users数组，然后从mysql.user表中读�
 2. 而T5时刻要重新创建这个用户也不行，因为在做内存判断的时候，会认为这个用户还存在。
 
 
-# 小结
+## 小结
 
 今天这篇文章，我和你介绍了MySQL用户权限在数据表和内存中的存在形式，以及grant和revoke命令的执行逻辑。
 
@@ -199,7 +199,7 @@ grant super on *.* to 'ua'&#64;'%' identified by 'pa';
 
 你可以把你的经历写在留言区，我会在下一篇文章的末尾选取有趣的评论和你分享。感谢你的收听，也欢迎你把这篇文章分享给更多的朋友一起阅读。
 
-# 上期问题时间
+## 上期问题时间
 
 上期的问题是，MySQL解析statement格式的binlog的时候，对于load data命令，解析出来为什么用的是load data local。
 

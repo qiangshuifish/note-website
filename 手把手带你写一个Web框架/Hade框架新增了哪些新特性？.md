@@ -7,13 +7,13 @@
 
 今天，我想借此机会，向你详细介绍一下Hade框架的改进，以及新增的主要特性和功能。
 
-# 提供安全的 Go 封装
+## 提供安全的 Go 封装
 
 在业务代码开发过程中，我们经常使用goroutine关键字来创建一个协程执行一段业务，甚至开启多个goroutine并行执行多个业务逻辑。但是在实际开发过程中，很容易出现新启动的goroutine忘记捕获panic错误，而导致整个进程挂掉的情况。
 
 所以，我为Hade框架增加了2个方法：goroutine.SafeGo和goroutine.SafeGoAndWait。
 
-## SafeGo
+### SafeGo
 
 SafeGo这个函数是一个安全的goroutine启动函数，主要用于包装普通的goroutine，增加了错误恢复（panic recovery）和日志记录功能。它主要适用于业务中需要开启异步goroutine业务逻辑调用的场景。
 
@@ -54,7 +54,7 @@ func TestSafeGo(t *testing.T) {
 
 ```
 
-## SafeGoAndWait
+### SafeGoAndWait
 
 SafeGoAndWait函数的名称暗示了它的主要功能：安全地执行多个goroutine并等待它们全部完成。
 
@@ -120,13 +120,13 @@ func TestSafeGoAndWait(t *testing.T) {
 
 通过这段代码，我们可以看到goroutine.SafeGoAndWait的使用方式：它接受多个并发任务函数，并在所有任务完成后返回第一个发生的错误。如果某个任务触发panic，也会被捕获并返回为错误。
 
-# 数据库表自动生成 model 和 api 代码命令
+## 数据库表自动生成 model 和 api 代码命令
 
 在Web开发中，我们大多数时间都在与数据库进行交互。通常，我们会根据数据库表结构生成相应的模型代码和API代码。然而，我们发现大部分情况下，这些工作都是在重复生成类似的模型和API代码。实际上，这些模型和API代码是有一定模式和套路的。因此，如果有一个命令能够根据数据表自动生成模型代码和API代码，将会大大节省我们的时间。
 
 这正是“model”系列命令的初衷。
 
-## 命令展示
+### 命令展示
 
 ./hade model由3个命令组成：
 
@@ -184,7 +184,7 @@ Flags:
 
 ![图片](images/842254/ae78de3928d5645b310a3ec10795c944.png)
 
-## 原理说明
+### 原理说明
 
 接下来，我们详细说一下最复杂的 model API 命令的具体实现原理，其他命令的实现你可以阅读Hade框架源码。
 
@@ -196,7 +196,7 @@ Flags:
 
 下面，我们逐一详细说明。
 
-### 怎么获取一个表的所有字段
+#### 怎么获取一个表的所有字段
 
 我们可以用gorm获取一个表的所有字段到一个map\[string\]string中，具体使用的SQL语句是：SHOW COLUMNS FROM student。
 
@@ -297,7 +297,7 @@ type ORMService interface {
 - GetTableColumns是使用SQL语句“SHOW COLUMNS FROM TABLE”。
 
 
-### 怎么用Go生成一段Go代码
+#### 怎么用Go生成一段Go代码
 
 一般来说，用Go生成Go代码有三种方式。
 
@@ -381,7 +381,7 @@ func (api *StudentApi) Create(c *gin.Context) {
 
 现在，最繁琐的工作在GPT的帮助下，就这样快乐地完成了。
 
-### 命令编写
+#### 命令编写
 
 有了数据表的读取能力，也有了GO代码自动生成能力，后续写命令的逻辑其实就是粘合的工作了。为了易用性，整个命令还是设计为交互式。
 
@@ -391,7 +391,7 @@ func (api *StudentApi) Create(c *gin.Context) {
 
 至此，我们就完成了model api的编写。
 
-# gRPC 的支持
+## gRPC 的支持
 
 除了上述功能，我们还在 Hade 框架中增加了对gRPC（Google Remote Procedure Call）的支持。gRPC是一个高性能且开源的远程过程调用（RPC）框架，广泛用于构建分布式系统和微服务架构。随着微服务架构的普及，服务间通信变得越来越重要。相比传统的 HTTP/REST 接口，gRPC 带来了许多令人兴奋的优势。
 
@@ -414,7 +414,7 @@ func (api *StudentApi) Create(c *gin.Context) {
 
 下面，我将结合一个例子，为你展示这些命令的使用。
 
-## 命令展示
+### 命令展示
 
 我们用Hade创建一个gRPC服务，步骤如下：
 
@@ -573,7 +573,7 @@ hade git:(dev/feature-grpc) ✗ ./hade grpc start --address=:8777 -d
 
 如果你还想了解更多关于gRPC的操作，可以参考 [Hade的官网](https://hade.funaio.cn/guide/grpc.html#_7-%E6%9F%A5%E7%9C%8Bgrpc%E6%9C%8D%E5%8A%A1%E7%8A%B6%E6%80%81)，这里就不继续展开了。
 
-## 原理说明
+### 原理说明
 
 我们知道，gRPC的底层协议主要基于HTTP/2和Protocol Buffers（Protobuf），和我们专栏中描述的实现HTTP协议服务的逻辑类似。
 
@@ -686,7 +686,7 @@ func startAppServe(ctx context.Context, server *grpc.Server, lis net.Listener, c
 
 至此，Hade框架对于gRPC服务的融合就完成了。
 
-# 总结
+## 总结
 
 这一节我们详细介绍了Hade框架的三个重要进展。
 

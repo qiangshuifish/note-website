@@ -21,19 +21,19 @@
 
 我们看一下这个页面。
 
-## aside
+### aside
 
 ![](images/78168/b692ade1e78d295de52ffe01edaa11da.png)
 
 首先我们来看下，左侧侧边栏，根据上一篇文章中提到的语义定义，这里属于aside内容。是导航性质的工具内容。
 
-## article
+### article
 
 ![](images/78168/cfc9a6542e0fc973e6e871043e7e42aa.jpeg)
 
 我们来到文章主体部分，因为主体部分具有明确的独立性，所以可以用article来包裹。
 
-## hgroup, h1, h2
+### hgroup, h1, h2
 
 ![](images/78168/7ddad196e7734fd32bfc577b3a459c48.jpeg)
 
@@ -49,7 +49,7 @@
 
 ```
 
-## abbr
+### abbr
 
 ![](images/78168/139b1603d3851b11e9ee4ed955aec972.png)
 
@@ -60,7 +60,7 @@ abbr标签表示缩写。考虑到WWW是World Wide Web的缩写，所以文中�
 
 ```
 
-## hr
+### hr
 
 ![](images/78168/3e3fca7df41dd824da47efca4aa2731e.jpeg)
 
@@ -68,7 +68,7 @@ abbr标签表示缩写。考虑到WWW是World Wide Web的缩写，所以文中�
 
 答案是不用。我们读一下标准的定义就知道了，hr表示故事走向的转变或者话题的转变，显然此处两个标题并非这种关系，所以我们应该使用CSS的border来把它当作纯视觉效果来实现，所以这里是不需要用hr的。
 
-## p
+### p
 
 ![](images/78168/a5c22955f87e2861cadfa3fdb15565d4.jpeg)
 
@@ -82,7 +82,7 @@ abbr标签表示缩写。考虑到WWW是World Wide Web的缩写，所以文中�
 
 HTML中并没有note相关的语义，所以，我们用普通的p标签，加上 `class="note"` 来实现。后面的多数自然段都是普通的段落，我们用p标签来实现。
 
-## strong
+### strong
 
 ![](images/78168/d7f8b1f98df1488813c3fc2d6b06d5a1.jpeg)
 
@@ -96,7 +96,7 @@ A global map of the web index for countries in 2014
 
 ```
 
-## blockquote, q, cite
+### blockquote, q, cite
 
 ![](images/78168/e516e5e00ecc5b6b0b743dd2a8d65d1a.png)
 
@@ -123,7 +123,7 @@ A global map of the web index for countries in 2014
 
 这里我们看看引用的原文就可以知道，Wiki文章中的信息并非直接引用，如果是直接引用的内容，那么，我们还应该加上blockquote或者q标签。
 
-## time
+### time
 
 ![](images/78168/9573647112ae3812013b37c29aa7d2b6.png)
 
@@ -134,7 +134,7 @@ A global map of the web index for countries in 2014
 
 ```
 
-## figure, figcaption
+### figure, figcaption
 
 ![](images/78168/6d473b6fb734ea85a8cc209bc1716b72.png)
 
@@ -150,7 +150,7 @@ A global map of the web index for countries in 2014
 
 这种插入文章中的内容，不仅限图片，代码、表格等，只要是具有一定自包含性（类似独立句子）的内容，都可以用figure。这里面，我们用figcaption表示内容的标题，当然，也可以没有标题。
 
-## dfn
+### dfn
 
 ![](images/78168/b7ae53127450b496729edd459cbc0619.png)
 
@@ -170,7 +170,7 @@ In contrast, the &lt;dfn&gt;World Wide Web&lt;/dfn&gt; is a global collection of
 
 代码中你可以看见，你需要在你要定义的词前后放上dfn标签，所以我们知道了，dfn标签是用来包裹被定义的名词。
 
-## nav, ol, ul
+### nav, ol, ul
 
 ![](images/78168/c12c129af98f6aa99b7dcdbdef1f62f6.png)
 
@@ -196,7 +196,7 @@ In contrast, the &lt;dfn&gt;World Wide Web&lt;/dfn&gt; is a global collection of
 
 我们这里必须要指出，ol和ul的区分是内容是否有顺序关系，每一项的前面不论是数字还是点，都不会影响语义的判断。所以，你可以注意一下这里，不要因为视觉表现效果，而改变语义的使用。
 
-## pre, samp, code
+### pre, samp, code
 
 ![](images/78168/ab5be608e3b4d2bd15b79c5b8885a2ed.png)
 
@@ -252,7 +252,7 @@ Host: www.example.org
 
 在后面的代码中，还有一些在行内的code，比如 title和 p括起来的内容，这些也都应该使用code标签。
 
-### 总结
+#### 总结
 
 在这一篇Wiki文章中，已经涉及了大部分语义标签，可见HTML工作组对语义标签的增加是非常谨慎和保守的。
 
@@ -266,6 +266,6 @@ Host: www.example.org
 
 你最擅长使用哪些语义标签，会把它们用在哪些场景里呢？欢迎留言告诉我，我们一起讨论。
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/78168/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)

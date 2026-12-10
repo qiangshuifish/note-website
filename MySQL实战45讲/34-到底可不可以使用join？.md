@@ -40,7 +40,7 @@ insert into t1 (select * from t2 where id&lt;=100)
 
 可以看到，这两个表都有一个主键索引id和一个索引a，字段b上无索引。存储过程idata()往表t2里插入了1000行数据，在表t1里插入的是100行数据。
 
-# Index Nested-Loop Join
+## Index Nested-Loop Join
 
 我们来看一下这个语句：
 
@@ -127,7 +127,7 @@ select * from t1 straight_join t2 on (t1.a=t2.a);
 
 接下来，我们再看看被驱动表用不上索引的情况。
 
-# Simple Nested-Loop Join
+## Simple Nested-Loop Join
 
 现在，我们把SQL语句改成这样：
 
@@ -146,7 +146,7 @@ select * from t1 straight_join t2 on (t1.a=t2.b);
 
 当然，MySQL也没有使用这个Simple Nested-Loop Join算法，而是使用了另一个叫作“Block Nested-Loop Join”的算法，简称BNL。
 
-# Block Nested-Loop Join
+## Block Nested-Loop Join
 
 这时候，被驱动表上没有可用的索引，算法的流程是这样的：
 
@@ -289,7 +289,7 @@ select t1.b,t2.* from  t2  straight_join t1 on (t1.b=t2.b) where t2.id&lt;=100;
 
 所以，更准确地说， **在决定哪个表做驱动表的时候，应该是两个表按照各自的条件过滤，过滤完成之后，计算参与join的各个字段的总数据量，数据量小的那个表，就是“小表”，应该作为驱动表。**
 
-# 小结
+## 小结
 
 今天，我和你介绍了MySQL执行join语句的两种可能算法，这两种算法是由能否使用被驱动表的索引决定的。而能否用上被驱动表的索引，对join语句的性能影响很大。
 
@@ -310,7 +310,7 @@ select t1.b,t2.* from  t2  straight_join t1 on (t1.b=t2.b) where t2.id&lt;=100;
 
 你可以把你的结论和分析写在留言区，我会在下一篇文章的末尾和你讨论这个问题。感谢你的收听，也欢迎你把这篇文章分享给更多的朋友一起阅读。
 
-# 上期问题时间
+## 上期问题时间
 
 我在上一篇文章最后留下的问题是，如果客户端由于压力过大，迟迟不能接收数据，会对服务端造成什么严重的影响。
 

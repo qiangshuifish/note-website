@@ -5,7 +5,7 @@
 
 但是还有一些细节问题，例如事件处理函数会被重复定义、数据计算过程没有缓存等，还都需要一些机制来处理。所以在这节课，你会看到其它四个最为常用的内置 Hooks （包括useCallback、useMemo、useRef和useContext）的作用和用法，以及如何利用这些 Hooks 进行功能开发。
 
-# useCallback：缓存回调函数
+## useCallback：缓存回调函数
 
 在 React 函数组件中，每一次 UI 的变化，都是通过重新执行整个函数来完成的，这和传统的 Class 组件有很大区别：函数组件中并没有一个直接的方式在多次渲染之间维持一个状态。
 
@@ -55,7 +55,7 @@ function Counter() {
 
 除了useCallback，useMemo也是为了缓存而设计的。只不过，useCallback缓存的是一个函数，而useMemo缓存的是计算的结果。那么接下来，我们就一起学习下useMemo的用法吧。
 
-# useMemo：缓存计算的结果
+## useMemo：缓存计算的结果
 
 useMemo 的 API 签名如下：
 
@@ -152,7 +152,7 @@ const usersToShow = useMemo(() =&gt; {
 
 理解了这一点，相信你一下子会对这两个 Hooks 的机制有更进一步的认识，也就不用死记硬背两个 API 都是干嘛的了，因为从本质上来说，它们只是做了同一件事情： **建立了一个绑定某个结果到依赖数据的关系。只有当依赖变了，这个结果才需要被重新得到**。
 
-# useRef：在多次渲染之间共享数据
+## useRef：在多次渲染之间共享数据
 
 函数组件虽然非常直观，简化了思考 UI 实现的逻辑，但是比起 Class 组件，还缺少了一个很重要的能力： **在多次渲染之间共享数据。**
 
@@ -235,7 +235,7 @@ function TextInputWithFocusButton() {
 
 这段代码是 React 官方文档提供的一个例子，可以看到ref 这个属性提供了获得 DOM 节点的能力，并利用 useRef 保存了这个节点的应用。这样的话，一旦 input 节点被渲染到界面上，那我们通过 inputEl.current 就能访问到真实的 DOM 节点的实例了。
 
-# useContext：定义全局状态
+## useContext：定义全局状态
 
 在第2节课中你已经知道了，React 组件之间的状态传递只有一种方式，那就是通过 props。这就意味着这种传递关系只能在父子组件之间进行。
 
@@ -356,7 +356,7 @@ function App() {
 
 此外，很多状态管理框架，比如 Redux，正是利用了 Context 的机制来提供一种更加可控的组件之间的状态管理机制。因此，理解 Context 的机制，也可以让我们更好地去理解 Redux 这样的框架实现的原理。
 
-# 小结
+## 小结
 
 最后来总结一下今天的所学。在这节课，你看到了4个常用的 React内置 Hooks 的用法，包括：useCallback、useMemo、useRef 和 useContext。事实上，每一个 Hook 都是 **为了解决函数组件中遇到的特定问题**。
 
@@ -366,7 +366,7 @@ function App() {
 
 当然，可能仍然会有一些边缘且复杂的特别场景，我们在这两节课中学习的 Hooks 并不能完全覆盖，那么我建议你可以去参考官方的 [API 文档](https://reactjs.org/docs/hooks-reference.html)，先知道 React Hooks 还有哪些能力，以便在需要的时候能够查阅文档并使用。
 
-# 思考题
+## 思考题
 
 useState 其实也是能够在组件的多次渲染之间共享数据的，那么在 useRef 的计时器例子中，我们能否用 state 去保存 window.setInterval() 返回的 timer 呢？
 

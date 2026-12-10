@@ -9,7 +9,7 @@
 
 从字符到词的整个过程是没有结构的，只要符合词的规则，就构成词，一般来说，词法设计不会包含冲突。词法分析技术上可以使用状态机或者正则表达式来进行，我们的课程主要是学习词法，关于它们实现的细节就不多谈了。
 
-## 概述
+### 概述
 
 我们先来看一看JavaScript的词法定义。JavaScript源代码中的输入可以这样分类：
 
@@ -53,7 +53,7 @@ JavaScript词法的另一个特别设计是字符串模板，模板语法大概�
 
 接下来我来给你详细介绍一下。
 
-### 空白符号 Whitespace
+#### 空白符号 Whitespace
 
 说起空白符号，想必给大家留下的印象就是空格，但是实际上，JavaScript可以支持更多空白符号。
 
@@ -76,7 +76,7 @@ JavaScript词法的另一个特别设计是字符串模板，模板语法大概�
 
 很多公司的编码规范要求JavaScript源代码控制在ASCII范围内，那么，就只有 `&lt;TAB>` `&lt;VT>` `&lt;FF>` `&lt;SP>` `&lt;NBSP>` 五种空白可用了。
 
-### 换行符 LineTerminator
+#### 换行符 LineTerminator
 
 接下来我们来看看换行符，JavaScript中只提供了4种字符作为换行符。
 
@@ -93,7 +93,7 @@ JavaScript词法的另一个特别设计是字符串模板，模板语法大概�
 
 大部分LineTerminator在被词法分析器扫描出之后，会被语法分析器丢弃，但是换行符会影响JavaScript的两个重要语法特性：自动插入分号和“no line terminator”规则。
 
-### 注释 Comment
+#### 注释 Comment
 
 JavaScript的注释分为单行注释和多行注释两种：
 
@@ -109,7 +109,7 @@ JavaScript的注释分为单行注释和多行注释两种：
 
 我们需要注意，多行注释中是否包含换行符号，会对JavaScript语法产生影响，对于“no line terminator”规则来说，带换行的多行注释与换行符是等效的。
 
-## 标识符名称 IdentifierName
+### 标识符名称 IdentifierName
 
 `IdentifierName` 可以以美元符“ `$`”、下划线“ `_`”或者Unicode字母开始，除了开始字符以外， `IdentifierName` 中还可以使用Unicode中的连接标记、数字、以及连接符号。
 
@@ -144,7 +144,7 @@ implements package protected interface private public
 
 除了这些之外， `NullLiteral`（ `null`）和 `BooleanLiteral`（ `true false`）也是保留字，不能用于 `Identifier`。
 
-### 符号 Punctuator
+#### 符号 Punctuator
 
 因为前面提到的除法和正则问题, /和/=两个运算符被拆分为DivPunctuator，因为前面提到的字符串模板问题， `}` 也被独立拆分。加在一起，所有符号为：
 
@@ -153,7 +153,7 @@ implements package protected interface private public
 
 ```
 
-### 数字直接量 NumericLiteral
+#### 数字直接量 NumericLiteral
 
 我们来看看今天标题提出的问题，JavaScript规范中规定的数字直接量可以支持四种写法：十进制数、二进制整数、八进制整数和十六进制整数。
 
@@ -200,7 +200,7 @@ implements package protected interface private public
 
 上面这几种进制都不支持小数，也不支持科学计数法。
 
-### 字符串直接量 StringLiteral
+#### 字符串直接量 StringLiteral
 
 JavaScript中的StringLiteral支持单引号和双引号两种写法。
 
@@ -222,7 +222,7 @@ JavaScript中支持四种转义形式，还有一种虽然标准没有定义，�
 
 除了这9种字符、数字、x和u以及所有的换行符之外，其它字符经过 `\` 转义后都是自身。
 
-### 正则表达式直接量 RegularExpressionLiteral
+#### 正则表达式直接量 RegularExpressionLiteral
 
 正则表达式由Body和Flags两部分组成，例如：
 
@@ -248,7 +248,7 @@ JavaScript中支持四种转义形式，还有一种虽然标准没有定义，�
 
 虽然只有ig几个是有效的，但是任何IdentifierPart（Identifier中合法的字符）序列在词法阶段都会被认为是合法的。
 
-### 字符串模板 Template
+#### 字符串模板 Template
 
 从语法结构上，Template是个整体，其中的 `${ }` 是并列关系。
 
@@ -297,12 +297,12 @@ f`Hello ${a}!`; // [["Hello", "!"], world]
 
 模板中的转义跟字符串几乎完全一样，都是使用 `\`。
 
-## 总结
+### 总结
 
 今天我们一起学习JavaScript的词法部分，这部分的内容包括了空白符号、换行符、注释、标识符名称、符号、数字直接量、字符串直接量、正则表达式直接量、字符串模板。掌握词法对我们平时调试代码至关重要。
 
 最后，给你留一个问题：用零宽空格和零宽连接符、零宽非连接符，写一段好玩的代码。你可以给我留言，我们一起讨论。
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/86400/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)

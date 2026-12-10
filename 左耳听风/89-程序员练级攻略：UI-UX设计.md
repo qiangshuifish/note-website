@@ -7,7 +7,7 @@
 
 虽然有这么一个速成的教程，但我觉得还是应该系统地学习一下，所以有了下面这些推荐。
 
-# 图书和文章推荐
+## 图书和文章推荐
 
 先推荐几本书。
 
@@ -29,7 +29,7 @@
 - [The Evolution of UI/UX Designers Into Product Designers](https://medium.com/thinking-design/the-evolution-of-ui-ux-designers-into-product-designers-623e4e7eaab3) ，这篇文章是Adobe公司的一篇博客，其在回顾整个产品设计的演化过程中有一些不错的思考和想法，并提供了一些方法论。
 
 
-# 原子设计（Atomic Design）
+## 原子设计（Atomic Design）
 
 在2013年网页设计师布拉德·弗罗斯特（Brad Frost）从化学中受到启发：原子（Atoms）结合在一起，形成分子（Molecules），进一步结合形成生物体（Organisms）。布拉德将这个概念应用在界面设计中，我们的界面就是由一些基本的元素组成的。
 
@@ -53,11 +53,11 @@
 - [Atomic Design with React](https://codeburst.io/atomic-design-with-react-e7aea8152957)
 - [Atomic Components: Managing Dynamic React Components using Atomic Design](https://medium.com/@yejodido/atomic-components-managing-dynamic-react-components-using-atomic-design-part-1-5f07451f261f)
 
-# 设计语言和设计系统
+## 设计语言和设计系统
 
 下面来介绍一下设计语言和设计系统。
 
-## Fluent Design System
+### Fluent Design System
 
 [**Fluent Design System**](https://fluent.microsoft.com) 中文翻译为流畅设计体系，是微软于2017年开发的设计语言。流畅设计是Microsoft Design Language 2的改版，其中包含为所有面向Windows 10设备和平台设计的软件中的设计和交互的指导原则。
 
@@ -77,7 +77,7 @@
 - [Microsoft Build 2018 - Fluent Design System Evolution](https://www.youtube.com/watch?v=pUuHSuCnDGE)
 - [Fluent Design System inside of Microsoft: Office : Build 2018](https://www.youtube.com/watch?v=DKvkRfQD8Yg)
 
-## Material Design
+### Material Design
 
 [**Material Design**](https://material.io) 中文翻译为质感设计，或是材质设计、材料设计。这是由Google开发的设计语言。扩展于 [Google Now](https://en.wikipedia.org/wiki/Google_Now) 的“卡片”设计，Material Design基于网格的布局、响应动画与过渡、填充、深度效果（如光线和阴影）。设计师马蒂亚斯·杜阿尔特（Matías Duarte）解释说：“与真正的纸张不同，我们的数字材质可以智能地扩大和变形。材质具有实体的表面和边缘。接缝和阴影表明组件的含义。”Google指出他们的新设计语言基于纸张和油墨。
 
@@ -98,7 +98,7 @@ Material Design于2014年的Google I/O大会上发布（参看 [Google I/O 2014 
 - [MUI](https://www.muicss.com/) 是一个轻量级的CSS框架，遵循Google的Material Design设计方针。
 
 
-## 其它公司
+### 其它公司
 
 接下来再来推荐其它几家公司的设计语言。
 
@@ -111,7 +111,7 @@ Material Design于2014年的Google I/O大会上发布（参看 [Google I/O 2014 
 - [Facebook Design - What’s on our mind?](http://facebook.design/) ，Facebook的设计师们收集的一系列的文章、视频和资源。很不错哦。
 
 
-## 动画效果设计
+### 动画效果设计
 
 我认为，要了解Web动画效果设计的第一步，最好的地方是 [CodePen](https://codepen.io/)。这个网站不只是让人分享HTML、CSS和JavaScript代码的网站。其中也有很多分享样例都和动画效果有关。这个网站可以让你对动画效果有一些感性认识，当然还有代码供你参考。
 
@@ -136,11 +136,11 @@ Material Design于2014年的Google I/O大会上发布（参看 [Google I/O 2014 
   - [Great UI/UX Animations 第一组](https://fromupnorth.com/mixed-ui-ux-animations-4d7a22f9ab7)
   - [Great UI/UX Animations 第二组](https://fromupnorth.com/great-ui-ux-animations-3e9a0baa336f)
 
-# 相关资源
+## 相关资源
 
 下面分享一下UI/UX设计的相关资源。文章资源主要有以下这些。
 
-## 文章资源
+### 文章资源
 
 - [Web Designer News](http://webdesignernews.com) ，一个文章聚合的网站。除此之外，还有两个文章聚合网站，你也可以订阅。一个是 [Designer News](https://www.designernews.co/) ，另一个是 [Reddit Web Design](https://www.reddit.com/r/web_design/)。
 
@@ -155,7 +155,7 @@ Material Design于2014年的Google I/O大会上发布（参看 [Google I/O 2014 
 - [Sitepoint](https://www.sitepoint.com/design-ux/) ，这个网站上也有很多不错的给Web前端程序员和设计师看的文章（当然，给程序员看的有点简单了，我觉得更像是让设计师来学写程序的网站）。
 
 
-## 设计收集
+### 设计收集
 
 接下来推荐一些优秀设计的聚集地。
 
@@ -172,7 +172,7 @@ Material Design于2014年的Google I/O大会上发布（参看 [Google I/O 2014 
 - [UI Movement](https://uimovement.com) ，也是个设计的收集网站，上面有很多很不错的UI设计，大量的动画。虽说会像抖音一样，让你不知不觉就看了好几小时，但是它比抖音让你的收获大多了。
 
 
-# 小结
+## 小结
 
 总结一下今天的内容。我并不认为UI/UX设计这些内容只是设计师要学习的，如果你要成为一个前端程序员，那么学习这些设计上的东西可以让你有更好的成长空间。首先，我推荐了一些图书和文章，让你更好地了解经典的设计原则和指导思想。
 

@@ -5,7 +5,7 @@
 
 评论区有同学又继续追问，redo log的写入流程是怎么样的，如何保证redo log真实地写入了磁盘。那么今天，我们就再一起看看MySQL写入binlog和redo log的流程。
 
-# binlog的写入机制
+## binlog的写入机制
 
 其实，binlog的写入逻辑比较简单：事务执行过程中，先把日志写到binlog cache，事务提交的时候，再把binlog cache写到binlog文件中。
 
@@ -37,7 +37,7 @@ write 和fsync的时机，是由参数sync\_binlog控制的：
 
 但是，将sync\_binlog设置为N，对应的风险是：如果主机发生异常重启，会丢失最近N个事务的binlog日志。
 
-# redo log的写入机制
+## redo log的写入机制
 
 接下来，我们再说说redo log的写入机制。
 
@@ -183,7 +183,7 @@ MySQL为了让组提交的效果更好，把redo log做fsync的时间拖到了�
 
 我不建议你把innodb\_flush\_log\_at\_trx\_commit 设置成0。因为把这个参数设置成0，表示redo log只保存在内存中，这样的话MySQL本身异常重启也会丢数据，风险太大。而redo log写到文件系统的page cache的速度也是很快的，所以将这个参数设置成2跟设置成0其实性能差不多，但这样做MySQL异常重启时就不会丢数据了，相比之下风险会更小。
 
-# 小结
+## 小结
 
 在专栏的 [第2篇](https://time.geekbang.org/column/article/68633) 和 [第15篇](https://time.geekbang.org/column/article/73161) 文章中，我和你分析了，如果redo log和binlog是完整的，MySQL是如何保证crash-safe的。今天这篇文章，我着重和你介绍的是MySQL是“怎么保证redo log和binlog是完整的”。
 
@@ -228,7 +228,7 @@ MySQL为了让组提交的效果更好，把redo log做fsync的时间拖到了�
 
 你可以把你的理解或者经验写在留言区，我会在下一篇文章的末尾选取有趣的评论和你一起分享和分析。感谢你的收听，也欢迎你把这篇文章分享给更多的朋友一起阅读。
 
-# 上期问题时间
+## 上期问题时间
 
 我在上篇文章最后，想要你分享的是线上“救火”的经验。
 

@@ -78,7 +78,7 @@ CRI shim 里对 Streaming API 的实现，依赖于一套独立的 Streaming Ser
 
 以上，就是CRI 的设计以及具体的工作原理了。
 
-# 总结
+## 总结
 
 在本篇文章中，我为你详细解读了 CRI 的设计和具体工作原理，并为你梳理了实现CRI 接口的核心流程。
 
@@ -86,7 +86,7 @@ CRI shim 里对 Streaming API 的实现，依赖于一套独立的 Streaming Ser
 
 所以说，当你对容器这一层有特殊的需求时，我一定优先建议你考虑实现一个自己的 CRI shim ，而不是修改 kubelet 甚至容器项目的代码。这样通过插件的方式定制 Kubernetes 的做法，也是整个 Kubernetes 社区最鼓励和推崇的一个最佳实践。这也正是为什么像 Kata Containers、gVisor 甚至虚拟机这样的“非典型”容器，都可以无缝接入到 Kubernetes 项目里的重要原因。
 
-# 思考题
+## 思考题
 
 请你思考一下，我前面讲解过的Device Plugin 为容器分配的 GPU 信息，是通过 CRI 的哪个接口传递给 dockershim，最后交给 Docker API 的呢？
 

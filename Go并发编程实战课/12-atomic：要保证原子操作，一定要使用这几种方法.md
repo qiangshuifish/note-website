@@ -7,7 +7,7 @@
 
 所以，现在，我会专门用一节课，带你仔细地了解一下什么是原子操作，atomic包都提供了哪些实现原子操作的方法。另外，我还会带你实现一个基于原子操作的数据结构。好了，接下来我们先来学习下什么是原子操作。
 
-# 原子操作的基础知识
+## 原子操作的基础知识
 
 Package sync/atomic 实现了同步算法底层的原子的内存操作原语，我们把它叫做原子操作原语，它提供了一些实现原子操作的方法。
 
@@ -47,7 +47,7 @@ func main() {
 
 好了，了解了什么是原子操作以及不同系统的不同原子操作，接下来，我来介绍下atomic原子操作的应用场景。
 
-# atomic原子操作的应用场景
+## atomic原子操作的应用场景
 
 开篇我说过，使用atomic的一些方法，我们可以实现更底层的一些优化。如果使用Mutex等并发原语进行这些优化，虽然可以解决问题，但是这些并发原语的实现逻辑比较复杂，对性能还是有一定的影响的。
 
@@ -71,7 +71,7 @@ func main() {
 
 看到这里，你是不是觉得atomic非常重要呢？不过，要想能够灵活地应用atomic，我们首先得知道atomic提供的所有方法。
 
-# atomic提供的方法
+## atomic提供的方法
 
 目前的Go的泛型的特性还没有发布，Go的标准库中的很多实现会显得非常啰嗦，多个类型会实现很多类似的方法，尤其是atomic包，最为明显。相信泛型支持之后，atomic的API会清爽很多。
 
@@ -81,7 +81,7 @@ atomic为了支持int32、int64、uint32、uint64、uintptr、Pointer（Add方�
 
 好了，下面我就来给你介绍一下atomic提供的方法。掌握了这些，你就可以说完全掌握了atomic包。
 
-## Add
+### Add
 
 首先，我们来看Add方法的签名：
 
@@ -109,7 +109,7 @@ AddUint32(&x, ^uint32(0))
 
 好了，我们再来看看CAS方法。
 
-## CAS （CompareAndSwap）
+### CAS （CompareAndSwap）
 
 以int32为例，我们学习一下CAS提供的功能。在CAS的方法签名中，需要提供要操作的地址、原数据值、新值，如下所示：
 
@@ -137,7 +137,7 @@ return false
 
 ![](images/304127/1b0ffac37d8f952ca485ff58daf27177.png)
 
-## Swap
+### Swap
 
 如果不需要比较旧值，只是比较粗暴地替换的话，就可以使用Swap方法，它替换后还可以返回旧值，伪代码如下：
 
@@ -152,7 +152,7 @@ return old
 
 ![](images/304127/c02e210607aa45734bb1812c97f77c0a.png)
 
-## Load
+### Load
 
 Load方法会取出addr地址中的值，即使在多处理器、多核、有CPU cache的情况下，这个操作也能保证Load是一个原子操作。
 
@@ -160,7 +160,7 @@ Load方法会取出addr地址中的值，即使在多处理器、多核、有CPU
 
 ![](images/304127/3faba284bda2a666caa5727d0f0c275d.png)
 
-## Store
+### Store
 
 Store方法会把一个值存入到指定的addr地址中，即使在多处理器、多核、有CPU cache的情况下，这个操作也能保证Store是一个原子操作。别的goroutine通过Load读取出来，不会看到存取了一半的值。
 
@@ -168,7 +168,7 @@ Store方法会把一个值存入到指定的addr地址中，即使在多处理�
 
 ![](images/304127/8b77dc0e1ede98394aa21cf10fecc9a0.png)
 
-## Value类型
+### Value类型
 
 刚刚说的都是一些比较常见的类型，其实，atomic还提供了一个特殊的类型：Value。它可以原子地存取对象类型，但也只能存取，不能CAS和Swap，常常用在配置变更等场景中。
 
@@ -227,7 +227,7 @@ func main() {
 
 好了，关于标准库的atomic提供的方法，到这里我们就学完了。事实上，atomic包提供了非常好的支持各种平台的一致性的API，绝大部分项目都是直接使用它。接下来，我再给你介绍一下第三方库，帮助你稍微开拓一下思维。
 
-# 第三方库的扩展
+## 第三方库的扩展
 
 其实，atomic的API已经算是很简单的了，它提供了包一级的函数，可以对几种类型的数据执行原子操作。
 
@@ -245,7 +245,7 @@ func main() {
 
 ```
 
-# 使用atomic实现Lock-Free queue
+## 使用atomic实现Lock-Free queue
 
 atomic常常用来实现Lock-Free的数据结构，这次我会给你展示一个Lock-Free queue的实现。
 
@@ -335,7 +335,7 @@ func cas(p *unsafe.Pointer, old, new *node) (ok bool) {
 
 出队的时候移除一个节点，并通过CAS操作移动head指针，同时在必要的时候移动尾指针。
 
-# 总结
+## 总结
 
 好了，我们来小结一下。这节课，我们学习了atomic的基本使用方法，以及它提供的几种方法，包括Add、CAS、Swap、Load、Store、Value类型。除此之外，我还介绍了一些第三方库，并且带你实现了Lock-free queue。到这里，相信你已经掌握了atomic提供的各种方法，并且能够应用到实践中了。
 
@@ -355,7 +355,7 @@ atomic包提供的方法会提供内存屏障的功能，所以，atomic不仅�
 
 ![](images/304127/53d55255fe851754659d90cbee814f13.jpg)
 
-# 思考题
+## 思考题
 
 atomic.Value只有Load/Store方法，你是不是感觉意犹未尽？你可以尝试为Value类型增加 Swap和CompareAndSwap方法（可以参考一下 [这份资料](https://github.com/golang/go/issues/39351)）。
 

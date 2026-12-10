@@ -5,11 +5,11 @@
 
 正常使用Mutex时，确实是这样的，很简单，基本不会有什么错误，即使出现错误，也是在一些复杂的场景中，比如跨函数调用Mutex或者是在重构或者修补Bug时误操作。但是，我们使用Mutex时，确实会出现一些Bug，比如说忘记释放锁、重入锁、复制已使用了的Mutex等情况。那在这一讲中，我们就一起来看看使用Mutex常犯的几个错误，做到“Bug提前知，后面早防范”。
 
-# 常见的4种错误场景
+## 常见的4种错误场景
 
 我总结了一下，使用Mutex常见的错误场景有4类，分别是Lock/Unlock不是成对出现、Copy已使用的Mutex、重入和死锁。下面我们一一来看。
 
-## Lock/Unlock不是成对出现
+### Lock/Unlock不是成对出现
 
 Lock/Unlock没有成对出现，就意味着会出现死锁的情况，或者是因为Unlock一个未加锁的Mutex而导致panic。
 
@@ -36,7 +36,7 @@ func foo() {
 
 ![](images/296541/5597316079a8fa37abef2a82bdac7b4f.png)
 
-## Copy已使用的Mutex
+### Copy已使用的Mutex
 
 第二种误用是Copy已使用的Mutex。在正式分析这个错误之前，我先交代一个小知识点，那就是Package sync的同步原语在使用后是不能复制的。我们知道Mutex是最常用的一个同步原语，那它也是不能复制的。为什么呢？
 
@@ -100,7 +100,7 @@ var lockerType *types.Interface
 
 其实，有些没有实现Locker接口的同步原语（比如WaitGroup），也能被分析。我先卖个关子，后面我们会介绍这种情况是怎么实现的。
 
-## 重入
+### 重入
 
 接下来，我们来讨论“重入”这个问题。在说这个问题前，我先解释一下个概念，叫“可重入锁”。
 
@@ -282,7 +282,7 @@ func (m *TokenRecursiveMutex) Unlock(token int64) {
 
 ```
 
-## 死锁
+### 死锁
 
 接下来，我们来看第四种错误场景：死锁。
 
@@ -367,15 +367,15 @@ Go运行时，有死锁探测的功能，能够检查出是否出现了死锁的
 
 还真是有。虽然Mutex使用起来很简单，但是，仍然可能出现使用错误的问题。而且，就连一些经验丰富的开发人员，也会出现一些Mutex使用的问题。接下来，我就带你围观几个非常流行的Go开发项目，看看这些错误是怎么产生和修复的。
 
-# 流行的Go开发项目踩坑记
+## 流行的Go开发项目踩坑记
 
-## Docker
+### Docker
 
 Docker 容器是一个开源的应用容器引擎，开发者可以以统一的方式，把他们的应用和依赖包打包到一个可移植的容器中，然后发布到任何安装了docker引擎的服务器上。
 
 Docker是使用Go开发的，也算是Go的一个杀手级产品了，它的Mutex相关的Bug也不少，我们来看几个典型的Bug。
 
-### issue 36114
+#### issue 36114
 
 Docker的 [issue 36114](https://github.com/moby/moby/pull/36114/files) 是一个死锁问题。
 
@@ -385,7 +385,7 @@ Docker的 [issue 36114](https://github.com/moby/moby/pull/36114/files) 是一个
 
 针对这个问题，解决办法就是，再提供一个不需要锁的hotRemoveVHDsNoLock方法，避免Mutex的重入。
 
-### issue 34881
+#### issue 34881
 
 [issue 34881](https://github.com/moby/moby/pull/34881/files) 本来是修复Docker的一个简单问题，如果节点在初始化的时候，发现自己不是一个swarm mananger，就快速返回，这个修复就几行代码，你看出问题来了吗？
 
@@ -397,15 +397,15 @@ Docker的 [issue 36114](https://github.com/moby/moby/pull/36114/files) 是一个
 
 这样的issue还有很多，我就不一一列举了。我给你推荐几个关于Mutex的issue或者pull request，你可以关注一下，分别是36840、37583、35517、35482、33305、32826、30696、29554、29191、28912、26507等。
 
-## Kubernetes
+### Kubernetes
 
-### issue 72361
+#### issue 72361
 
 issue 72361 增加Mutex为了保护资源。这是为了解决data race问题而做的一个修复，修复方法也很简单，使用互斥锁即可，这也是我们解决data race时常用的方法。
 
 ![](images/296541/2171a7a0de179904ceba463026ee7231.png)
 
-### issue 45192
+#### issue 45192
 
 [issue 45192](https://github.com/kubernetes/kubernetes/pull/45192/files) 也是一个返回时忘记Unlock的典型例子，和 docker issue 34881犯的错误都是一样的。
 
@@ -415,13 +415,13 @@ issue 72361 增加Mutex为了保护资源。这是为了解决data race问题而
 
 除了这些，我也建议你关注一下其它的Mutex相关的issue，比如 71617、70605等。
 
-## **gRPC**
+### **gRPC**
 
 gRPC是Google发起的一个开源远程过程调用 （Remote procedure call）系统。该系统基于 HTTP/2 协议传输，使用Protocol Buffers 作为接口描述语言。它提供Go语言的实现。
 
 即使是Google官方出品的系统，也有一些Mutex的issue。
 
-### issue 795
+#### issue 795
 
 [issue 795](https://github.com/grpc/grpc-go/pull/795) 是一个你可能想不到的bug，那就是将Unlock误写成了Lock。
 
@@ -429,17 +429,17 @@ gRPC是Google发起的一个开源远程过程调用 （Remote procedure call）
 
 关于这个项目，还有一些其他的为了保护共享资源而添加Mutex的issue，比如1318、2074、2542等。
 
-## etcd
+### etcd
 
 etcd是一个非常知名的分布式一致性的 key-value 存储技术， 被用来做配置共享和服务发现。
 
-## issue 10419
+### issue 10419
 
 [issue 10419](https://github.com/etcd-io/etcd/pull/10419/files) 是一个锁重入导致的问题。 Store方法内对请求了锁，而调用的Compact的方法内又请求了锁，这个时候，会导致死锁，一直等待，解决办法就是提供不需要加锁的Compact方法。
 
 ![](images/296541/5fed22fb735c107d130477562c28477f.png)
 
-# 总结
+## 总结
 
 这节课，我们学习了Mutex的一些易错场景，而且，我们还分析了流行的Go开源项目的错误，我也给你分享了我自己在开发中的经验总结。需要强调的是， **手误和重入导致的死锁，是最常见的使用Mutex的Bug**。
 
@@ -447,7 +447,7 @@ Go死锁探测工具只能探测整个程序是否因为死锁而冻结了，不
 
 并发程序最难跟踪调试的就是很难重现，因为并发问题不是按照我们指定的顺序执行的，由于计算机调度的问题和事件触发的时机不同，死锁的Bug可能会在极端的情况下出现。通过搜索日志、查看日志，我们能够知道程序有异常了，比如某个流程一直没有结束。这个时候，可以通过Go pprof工具分析，它提供了一个block profiler监控阻塞的goroutine。除此之外，我们还可以查看全部的goroutine的堆栈信息，通过它，你可以查看阻塞的groutine究竟阻塞在哪一行哪一个对象上了。
 
-# 思考题
+## 思考题
 
 查找知名的数据库系统TiDB的issue，看看有没有Mutex相关的issue，看看它们都是哪些相关的Bug。
 

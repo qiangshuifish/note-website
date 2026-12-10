@@ -5,7 +5,7 @@
 
 在开始上课之前，我先补充一个知识点：通过反射的方式执行select语句，在处理很多的case clause，尤其是不定长的case clause的时候，非常有用。而且，在后面介绍任务编排的实现时，我也会采用这种方法，所以，我先带你具体学习下Channel的反射用法。
 
-# 使用反射操作Channel
+## 使用反射操作Channel
 
 select语句可以处理chan的send和recv，send和recv都可以作为case clause。如果我们同时处理两个chan，就可以写成下面的样子：
 
@@ -83,13 +83,13 @@ func createCases(chs ...chan int) []reflect.SelectCase {
 
 ```
 
-# 典型的应用场景
+## 典型的应用场景
 
 了解刚刚的反射用法，我们就解决了今天的基础知识问题，接下来，我就带你具体学习下Channel的应用场景。
 
 首先来看消息交流。
 
-## 消息交流
+### 消息交流
 
 从chan的内部实现看，它是以一个循环队列的方式存放数据，所以，它有时候也会被当成线程安全的队列和buffer使用。一个goroutine可以安全地往Channel中塞数据，另外一个goroutine可以安全地从Channel中读取数据，goroutine就可以安全地实现信息交流了。
 
@@ -105,7 +105,7 @@ dispatcher会把待处理任务队列中的任务放到一个可用的缓存队�
 
 ![](images/306614/0643503a1yy135b476d41345d71766a4.png)
 
-## 数据传递
+### 数据传递
 
 “击鼓传花”的游戏很多人都玩过，花从一个人手中传给另外一个人，就有点类似流水线的操作。这个花就是数据，花在游戏者之间流转，这就类似编程中的数据传递。
 
@@ -152,7 +152,7 @@ func main() {
 
 这类场景有一个特点，就是当前持有数据的goroutine都有一个信箱，信箱使用chan实现，goroutine只需要关注自己的信箱中的数据，处理完毕后，就把结果发送到下一家的信箱中。
 
-## 信号通知
+### 信号通知
 
 chan类型有这样一个特点：chan如果为空，那么，receiver接收数据的时候就会阻塞等待，直到chan被关闭或者有新的数据到来。利用这个机制，我们可以实现wait/notify的设计模式。
 
@@ -230,7 +230,7 @@ func doCleanup(closed chan struct{}) {
 
 ```
 
-## 锁
+### 锁
 
 使用chan也可以实现互斥锁。
 
@@ -308,7 +308,7 @@ func main() {
 
 在这段代码中，还有一点需要我们注意下：利用select+chan的方式，很容易实现TryLock、Timeout的功能。具体来说就是，在select语句中，我们可以使用default实现TryLock，使用一个Timer来实现Timeout的功能。
 
-## 任务编排
+### 任务编排
 
 前面所说的消息交流的场景是一个特殊的任务编排的场景，这个“击鼓传花”的模式也被称为流水线模式。
 
@@ -316,7 +316,7 @@ func main() {
 
 这里的编排既指安排goroutine按照指定的顺序执行，也指多个chan按照指定的方式组合处理的方式。goroutine的编排类似“击鼓传花”的例子，我们通过编排数据在chan之间的流转，就可以控制goroutine的执行。接下来，我来重点介绍下多个chan的编排方式，总共5种，分别是Or-Done模式、扇入模式、扇出模式、Stream和map-reduce。
 
-### Or-Done模式
+#### Or-Done模式
 
 首先来看Or-Done模式。Or-Done模式是信号通知模式中更宽泛的一种模式。这里提到了“信号通知模式”，我先来解释一下。
 
@@ -426,7 +426,7 @@ func or(channels ...<-chan interface{}) <-chan interface{} {
 
 这是递归和反射两种方法实现Or-Done模式的代码。反射方式避免了深层递归的情况，可以处理有大量chan的情况。其实最笨的一种方法就是为每一个Channel启动一个goroutine，不过这会启动非常多的goroutine，太多的goroutine会影响性能，所以不太常用。你只要知道这种用法就行了，不用重点掌握。
 
-### 扇入模式
+#### 扇入模式
 
 扇入借鉴了数字电路的概念，它定义了单个逻辑门能够接受的数字信号输入最大量的术语。一个逻辑门可以有多个输入，一个输出。
 
@@ -521,7 +521,7 @@ func mergeTwo(a, b <-chan interface{}) <-chan interface{} {
 
 ```
 
-### 扇出模式
+#### 扇出模式
 
 有扇入模式，就有扇出模式，扇出模式是和扇入模式相反的。
 
@@ -558,7 +558,7 @@ func fanOut(ch <-chan interface{}, out []chan interface{}, async bool) {
 
 你也可以尝试使用反射的方式来实现，我就不列相关代码了，希望你课后可以自己思考下。
 
-### Stream
+#### Stream
 
 这里我来介绍一种把Channel当作流式管道使用的方式，也就是把Channel看作流（Stream），提供跳过几个元素，或者是只取其中的几个元素等方法。
 
@@ -611,7 +611,7 @@ func takeN(done <-chan struct{}, valueStream <-chan interface{}, num int) <-chan
 
 ```
 
-### map-reduce
+#### map-reduce
 
 map-reduce是一种处理数据的方式，最早是由Google公司研究提出的一种面向大规模数据处理的并行计算模型和方法，开源的版本是hadoop，前几年比较火。
 
@@ -700,7 +700,7 @@ func main() {
 
 ```
 
-# 总结
+## 总结
 
 这节课，我借助代码示例，带你学习了Channel的应用场景和应用模式。这几种模式不是我们学习的终点，而是学习的起点。掌握了这几种模式之后，我们可以延伸出更多的模式。
 
@@ -710,7 +710,7 @@ func main() {
 
 ![](images/306614/4140728d1f331beaf92e712cd34681c9.jpg)
 
-# 思考题
+## 思考题
 
 想一想，我们在利用chan实现互斥锁的时候，如果buffer设置的不是1，而是一个更大的值，会出现什么状况吗？能解决什么问题吗？
 

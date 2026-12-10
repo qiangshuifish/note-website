@@ -9,7 +9,7 @@ iOS 原生代码的编译调试，都是通过一遍又一遍地编译重启 App
 
 那么问题来了，原生代码怎样才能够实现动态极速调试，以此来大幅提高编译调试速度呢？在回答这个问题之前，我们先看看有哪些工具是这么玩儿的。了解了它们的玩法，我们也就自然清楚这个问题的答案了。
 
-## Swift Playground
+### Swift Playground
 
 说到iOS代码动态极速调试的工具，你首先能想到的估计就是 Playground。它是 Xcode 里集成的一个能够快速、实时调试程序的工具，可以实现所见即所得的效果，如下图所示：
 
@@ -19,7 +19,7 @@ iOS 原生代码的编译调试，都是通过一遍又一遍地编译重启 App
 
 可以看到，任何的代码修改都能够实时地在右侧反馈出来。
 
-## Flutter Hot Reload
+### Flutter Hot Reload
 
 Flutter 是 Google 开发的一个跨平台开发框架，调试也是快速实时的。官方的效果动画如下：
 
@@ -35,7 +35,7 @@ Flutter 会在点击 reload 时去查看自上次编译以后改动过的代码�
 
 Flutter 为了能够支持跨平台开发，使用了自研的 Dart 语言配合在 App 内集成 Dart VM 的方式运行 Flutter 程序。目前 Flutter 还没有达到 Cocoa 框架那样的普及程度，所以如果你不是使用 Flutter 来开发 iOS 程序的话，想要达到极速调试应该要怎么做呢？
 
-# Injection for Xcode
+## Injection for Xcode
 
 所幸的是，John Holdsworth 开发了一个叫作 Injection 的工具可以动态地将 Swift 或 Objective-C 的代码在已运行的程序中执行，以加快调试速度，同时保证程序不用重启。John Holdsworth 也提供了动画演示效果，如下：
 
@@ -159,7 +159,7 @@ guard let newSymbol = dlsym(dl, info.dli_sname) else {
 
 图4 Injection的工作原理示意图
 
-## 小结
+### 小结
 
 今天这篇文章，我和你详细分享了动态库链接器的一个非常实用的应用场景：如何使用动态库加载方式进行极速调试。由此我们可以看出，类似链接器这样的底层知识是非常重要的。
 

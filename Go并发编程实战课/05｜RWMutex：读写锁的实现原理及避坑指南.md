@@ -11,7 +11,7 @@
 
 **Go标准库中的RWMutex（读写锁）就是用来解决这类readers-writers问题的**。所以，这节课，我们就一起来学习RWMutex。我会给你介绍读写锁的使用场景、实现原理以及容易掉入的坑，你一定要记住这些陷阱，避免在实际的开发中犯相同的错误。
 
-# 什么是RWMutex？
+## 什么是RWMutex？
 
 我先简单解释一下读写锁RWMutex。标准库中的RWMutex是一个 reader/writer 互斥锁。RWMutex在某一时刻只能由任意数量的reader持有，或者是只被单个的writer持有。
 
@@ -74,7 +74,7 @@ Incr方法每秒才调用一次，所以，writer竞争锁的频次是比较低�
 
 在实际使用RWMutex的时候，如果我们在struct中使用RWMutex保护某个字段，一般会把它和这个字段放在一起，用来指示两个字段是一组字段。除此之外，我们还可以采用匿名字段的方式嵌入struct，这样，在使用这个struct时，我们就可以直接调用Lock/Unlock、RLock/RUnlock方法了，这和我们前面在 [01讲](https://time.geekbang.org/column/article/294905) 中介绍Mutex的使用方法很类似，你可以回去复习一下。
 
-# RWMutex的实现原理
+## RWMutex的实现原理
 
 RWMutex是很常见的并发原语，很多编程语言的库都提供了类似的并发类型。RWMutex一般都是基于互斥锁、条件变量（condition variables）或者信号量（semaphores）等并发原语来实现。 **Go标准库中的RWMutex是基于Mutex实现的。**
 
@@ -112,7 +112,7 @@ const rwmutexMaxReaders = 1 << 30
 
 好了，知道了RWMutex的设计方案和具体字段，下面我来解释一下具体的方法实现。
 
-## RLock/RUnlock的实现
+### RLock/RUnlock的实现
 
 首先，我们看一下移除了race等无关紧要的代码后的RLock和RUnlock方法：
 
@@ -148,7 +148,7 @@ func (rw *RWMutex) rUnlockSlow(r int32) {
 
 所以，rUnlockSlow将持有锁的reader计数减少1的时候，会检查既有的reader是不是都已经释放了锁，如果都释放了锁，就会唤醒writer，让writer持有锁。
 
-## Lock
+### Lock
 
 RWMutex是一个多writer多reader的读写锁，所以同时可能有多个writer和reader。那么，为了避免writer之间的竞争，RWMutex就会使用一个Mutex来保证writer的互斥。
 
@@ -174,7 +174,7 @@ func (rw *RWMutex) Lock() {
 
 每当一个reader释放读锁的时候（调用RUnlock方法时），readerWait字段就减1，直到所有的活跃的reader都释放了读锁，才会唤醒这个writer。
 
-## Unlock
+### Unlock
 
 当一个writer释放锁的时候，它会再次反转readerCount字段。可以肯定的是，因为当前锁由writer持有，所以，readerCount字段是反转过的，并且减去了rwmutexMaxReaders这个常数，变成了负数。所以，这里的反转方法就是给它增加rwmutexMaxReaders这个常数值。
 
@@ -213,9 +213,9 @@ func (rw *RWMutex) Unlock() {
 
 虽然RWMutex暴露的API也很简单，使用起来也没有复杂的逻辑，但是和Mutex一样，在实际使用的时候，也会很容易踩到一些坑。接下来，我给你重点介绍3个常见的踩坑点。
 
-# RWMutex的3个踩坑点
+## RWMutex的3个踩坑点
 
-## 坑点1：不可复制
+### 坑点1：不可复制
 
 前面刚刚说过，RWMutex是由一个互斥锁和四个辅助字段组成的。我们很容易想到，互斥锁是不可复制的，再加上四个有状态的字段，RWMutex就更加不能复制使用了。
 
@@ -223,7 +223,7 @@ func (rw *RWMutex) Unlock() {
 
 那该怎么办呢？其实，解决方案也和互斥锁一样。你可以借助vet工具，在变量赋值、函数传参、函数返回值、遍历数据、struct初始化等时，检查是否有读写锁隐式复制的情景。
 
-## 坑点2：重入导致死锁
+### 坑点2：重入导致死锁
 
 读写锁因为重入（或递归调用）导致死锁的情况更多。
 
@@ -308,25 +308,25 @@ factoria方法是一个递归计算阶乘的方法，我们用它来模拟reader
 
 所以，使用读写锁最需要注意的一点就是尽量避免重入，重入带来的死锁非常隐蔽，而且难以诊断。
 
-## 坑点3：释放未加锁的RWMutex
+### 坑点3：释放未加锁的RWMutex
 
 和互斥锁一样，Lock和Unlock的调用总是成对出现的，RLock和RUnlock的调用也必须成对出现。Lock和RLock多余的调用会导致锁没有被释放，可能会出现死锁，而Unlock和RUnlock多余的调用会导致panic。在生产环境中出现panic是大忌，你总不希望半夜爬起来处理生产环境程序崩溃的问题吧？所以，在使用读写锁的时候，一定要注意， **不遗漏不多余**。
 
-# 流行的Go开发项目中的坑
+## 流行的Go开发项目中的坑
 
 好了，又到了泡一杯宁夏枸杞加新疆大滩枣的养生茶，静静地欣赏知名项目出现Bug的时候了，这次被拉出来的是RWMutex的Bug。
 
-## Docker
+### Docker
 
-### issue 36840
+#### issue 36840
 
 [issue 36840](https://github.com/moby/moby/pull/36840/files) 修复的是错误地把writer当成reader的Bug。 这个地方本来需要修改数据，需要调用的是写锁，结果用的却是读锁。或许是被它紧挨着的findNode方法调用迷惑了，认为这只是一个读操作。可实际上，代码后面还会有changeNodeState方法的调用，这是一个写操作。修复办法也很简单，只需要改成Lock/Unlock即可。
 
 ![](images/297868/e4d153cb5f81873a726b09bc436b8a4b.png)
 
-## Kubernetes
+### Kubernetes
 
-### issue 62464
+#### issue 62464
 
 [issue 62464](https://github.com/kubernetes/kubernetes/pull/62464) 就是读写锁第二种死锁的场景，这是一个典型的reader导致的死锁的例子。知道墨菲定律吧？“凡是可能出错的事，必定会出错”。你可能觉得我前面讲的RWMutex的坑绝对不会被人踩的，因为道理大家都懂，但是你看，Kubernetes就踩了这个重入的坑。
 
@@ -334,7 +334,7 @@ factoria方法是一个递归计算阶乘的方法，我们用它来模拟reader
 
 ![](images/297868/062ae5d2a6190f86cb7bf57db643d8c2.png)
 
-# 总结
+## 总结
 
 在开发过程中，一开始考虑共享资源并发访问问题的时候，我们就会想到互斥锁Mutex。因为刚开始的时候，我们还并不太了解并发的情况，所以，就会使用最简单的同步原语来解决问题。等到系统成熟，真正到了需要性能优化的时候，我们就能静下心来分析并发场景的可能性，这个时候，我们就要考虑将Mutex修改为RWMutex，来压榨系统的性能。
 
@@ -348,7 +348,7 @@ factoria方法是一个递归计算阶乘的方法，我们用它来模拟reader
 
 ![](images/297868/695b9aa6027b5d3a61e92cbcbba10042.jpg)
 
-# 思考题
+## 思考题
 
 请你写一个扩展的读写锁，比如提供TryLock，查询当前是否有writer、reader的数量等方法。
 

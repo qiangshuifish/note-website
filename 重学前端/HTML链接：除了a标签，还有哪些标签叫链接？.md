@@ -15,7 +15,7 @@
 
 ![](images/85341/caab7832c425b3af2b3adae747e6f551.png)
 
-## link 标签
+### link 标签
 
 提到链接，我们都知道a标签可以成为超链接，但是我们今天的内容，要从一个大家不太熟悉的标签开始，也就是link标签。
 
@@ -46,13 +46,13 @@ link标签的链接类型主要通过rel属性来区分，在本篇文章中，�
 
 下面我们先来看看超链接型link标签。
 
-## 超链接类link标签
+### 超链接类link标签
 
 超链接型link标签是一种被动型链接，在用户不操作的情况下，它们不会被主动下载。
 
 link标签具有特定的rel属性，会成为特定类型的link标签。产生超链接的link标签包括：具有 rel=“canonical” 的link、具有 rel="alternate"的link、具有rel=“prev” rel="next"的link等等。
 
-### canonical型link
+#### canonical型link
 
 这种link的代码写法是这样：
 
@@ -63,7 +63,7 @@ link标签具有特定的rel属性，会成为特定类型的link标签。产生
 
 这个标签提示页面它的主URL，在网站中常常有多个URL指向同一页面的情况，搜索引擎访问这类页面时会去掉重复的页面，这个link会提示搜索引擎保留哪一个URL。
 
-## alternate型link
+### alternate型link
 
 这种link的代码写法是这样：
 
@@ -83,7 +83,7 @@ alternate型的link的一个典型应用场景是，页面提供rss订阅时，�
 
 除了搜索引擎外，很多浏览器插件都能识别这样的link。
 
-### prev型link和next型link
+#### prev型link和next型link
 
 在互联网应用中，很多网页都属于一个序列，比如分页浏览的场景，或者图片展示的场景，每个网页是序列中的一个项。
 
@@ -91,7 +91,7 @@ alternate型的link的一个典型应用场景是，页面提供rss订阅时，�
 
 因为next型link告诉浏览器“这是很可能访问的下一个页面”，HTML标准还建议对next型link做预处理，在本课后面的内容，我们会讲到预处理类的link。
 
-### 其它超链接类的link
+#### 其它超链接类的link
 
 其它超链接类link标签都表示一个跟当前文档相关联的信息，可以把这样的link标签视为一种带链接功能的meta标签。
 
@@ -102,11 +102,11 @@ alternate型的link的一个典型应用场景是，页面提供rss订阅时，�
 
 到这里，我们已经讲完了所有的超链接类的link标签用法了。接下来我们讲讲外部资源类link标签。
 
-## 外部资源类link标签
+### 外部资源类link标签
 
 外部资源型link标签会被主动下载，并且根据rel类型做不同的处理。外部资源型的标签包括：具有icon型的link、预处理类link、modulepreload型的link、stylesheet、pingback。下面我们来一一介绍它们。
 
-### icon型link
+#### icon型link
 
 这类链接表示页面的icon。多数浏览器会读取icon型link，并且把页面的icon展示出来。
 
@@ -116,7 +116,7 @@ icon型link是唯一一个外部资源类的元信息link，其它元信息类li
 
 只有icon型link有有效的sizes属性，HTML标准允许一个页面出现多个icon型link，并且用sizes指定它适合的icon尺寸。
 
-### 预处理类link
+#### 预处理类link
 
 我们都知道，导航到一个网站需要经过dns查询域名、建立连接、传输数据、加载进内存和渲染等一系列的步骤。
 
@@ -130,7 +130,7 @@ icon型link是唯一一个外部资源类的元信息link，其它元信息类li
 - preload型link 提前加载href指定的url。
 - prerender型link 提前渲染href指定的url。
 
-### modulepreload型的link
+#### modulepreload型的link
 
 modulepreload型link的作用是预先加载一个JavaScript的模块。这可以保证JS模块不必等到执行时才加载。
 
@@ -149,7 +149,7 @@ modulepreload型link的作用是预先加载一个JavaScript的模块。这可�
 
 尽管，单独使用script标签引用app.js也可以正常工作，但是我们通过加入对四个JS文件的link标签，使得四个JS文件有机会被并行地下载，这样提高了性能。
 
-### stylesheet型link
+#### stylesheet型link
 
 样式表大概是所有人最熟悉的link标签用法了。它的样子是下面这样的。
 
@@ -164,13 +164,13 @@ rel前可以加上alternate，成为rel=“alternate stylesheet”，此时必�
 
 这样可以为页面创建一份变体样式，一些浏览器，如 Firefox 3.0，支持从浏览器菜单中切换这些样式，当然了，大部分浏览器不支持这个功能，所以仅仅从语义的角度了解一下这种用法即可。
 
-### pingback型link
+#### pingback型link
 
 这样的link表示本网页被引用时，应该使用的pingback地址，这个机制是一份独立的标准，遵守pingback协议的网站在引用本页面时，会向这个pingback url发送一个消息。
 
 以上就是link标签的所有用法了。接下来我们来介绍一下最熟悉的 a 标签，当然了，也可能你学过了本节课以后，觉得自己其实也没那么熟悉。
 
-## a 标签
+### a 标签
 
 a标签是“anchor”的缩写，它是锚点的意思，所谓锚点，实际上也是一种比喻的用法，古代船舶用锚来固定自己的位置，避免停泊时被海浪冲走，所以anchor标签的意思也是标识文档中的特定位置。
 
@@ -204,7 +204,7 @@ a标签还有一些辅助的rel类型，用于提示浏览器或者搜索引擎�
 
 a标签基本解决了在页面中插入文字型和整张图片超链接的需要，但是如果我们想要在图片的某个区域产生超链接，那么就要用到另一种标签了——area标签。
 
-## area 标签
+### area 标签
 
 area标签与a标签非常相似，不同的是，它不是文本型的链接，而是区域型的链接。
 
@@ -239,7 +239,7 @@ area必须跟img和map标签配合使用。使用示例如下（例子来自html
 
 这个例子展示了在一张图片上画热区并且产生链接，分别使用了矩形、圆形和多边形三种area。
 
-## 结语
+### 结语
 
 本节课我们介绍了几种链接类型。在HTML中，链接有两种类型。一种是超链接型标签，一种是外部资源链接。
 
@@ -247,6 +247,6 @@ area必须跟img和map标签配合使用。使用示例如下（例子来自html
 
 最后，留给你一个思考问题，你的工作中，是使用过哪些类型的link标签的呢？
 
-# 猜你喜欢
+## 猜你喜欢
 
 [![unpreview](images/85341/1a49758821bdbdf6f0a8a1dc5bf39f08.jpg)](https://time.geekbang.org/course/intro/163?utm_term=zeusMTA7L&utm_source=app&utm_medium=chongxueqianduan&utm_campaign=163-presell)
