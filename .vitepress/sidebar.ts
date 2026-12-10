@@ -12450,6 +12450,10 @@ export const sidebar: DefaultTheme.Sidebar = {
       "link": "/Spring编程常见错误50例/01｜SpringBean定义常见错误"
     },
     {
+      "text": "SpringBean依赖注入常见错误（上）",
+      "link": "/Spring编程常见错误50例/02｜SpringBean依赖注入常见错误（上）"
+    },
+    {
       "text": "SpringBean依赖注入常见错误（下）",
       "link": "/Spring编程常见错误50例/03｜SpringBean依赖注入常见错误（下）"
     },
@@ -12578,6 +12582,10 @@ export const sidebar: DefaultTheme.Sidebar = {
     {
       "text": "Leads：如何成体系地寻找高质量的Leads？",
       "link": "/ToB市场品牌实战课/05-Leads：如何成体系地寻找高质量的Leads？"
+    },
+    {
+      "text": "案例：怎样0成本把一个新产品的市场认知率做到76％？",
+      "link": "/ToB市场品牌实战课/06-案例：怎样0成本把一个新产品的市场认知率做到76％？"
     },
     {
       "text": "产品世界观：如何构建一个好的对外产品故事体系？",
@@ -36778,6 +36786,10 @@ export const sidebar: DefaultTheme.Sidebar = {
       "link": "/程序员的测试课/09-测试覆盖率：如何找出没有测试到的代码？"
     },
     {
+      "text": "为什么100％的测试覆盖率是可以做到的？",
+      "link": "/程序员的测试课/10-为什么100％的测试覆盖率是可以做到的？"
+    },
+    {
       "text": "集成测试：单元测试可以解决所有问题吗？",
       "link": "/程序员的测试课/11-集成测试：单元测试可以解决所有问题吗？"
     },
@@ -43090,6 +43102,10 @@ export const sidebar: DefaultTheme.Sidebar = {
       "link": "/跟着高手学复盘/14-战略升级：5年增长100倍的跨境电商做对了什么？"
     },
     {
+      "text": "业务关键点：改进一个点业绩增长50％？",
+      "link": "/跟着高手学复盘/15-业务关键点：改进一个点业绩增长50％？"
+    },
+    {
       "text": "组织结构设计：变动一个职位，就能带来100万-月的增量吗？",
       "link": "/跟着高手学复盘/16-组织结构设计：变动一个职位，就能带来100万-月的增量吗？"
     },
@@ -48227,7 +48243,7 @@ export const navItems = [
   {
     "text": "Spring编程常见错误50例",
     "link": "/Spring编程常见错误50例/开篇词｜贴心“保姆”Spring罢工了怎么办？",
-    "count": 28,
+    "count": 29,
     "category": "backend",
     "categoryLabel": "后端与中间件",
     "tags": [
@@ -48239,7 +48255,7 @@ export const navItems = [
   {
     "text": "ToB市场品牌实战课",
     "link": "/ToB市场品牌实战课/开篇词-成为下一个万亿市场风口上的操盘人",
-    "count": 21,
+    "count": 22,
     "category": "product",
     "categoryLabel": "产品与商业",
     "tags": [
@@ -50076,7 +50092,7 @@ export const navItems = [
   {
     "text": "程序员的测试课",
     "link": "/程序员的测试课/开篇词-为什么写测试是程序员的本职工作？",
-    "count": 23,
+    "count": 24,
     "category": "quality",
     "categoryLabel": "工程效能与测试",
     "tags": [
@@ -50575,7 +50591,7 @@ export const navItems = [
   {
     "text": "跟着高手学复盘",
     "link": "/跟着高手学复盘/开篇词-为什么每个人都应该学会复盘？",
-    "count": 23,
+    "count": 24,
     "category": "management",
     "categoryLabel": "技术管理与职场",
     "tags": [
